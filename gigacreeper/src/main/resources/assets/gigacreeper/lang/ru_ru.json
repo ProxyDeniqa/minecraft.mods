@@ -1,0 +1,17 @@
+{
+  "itemGroup.gigacreeper": "Гигакрипер-Чад",
+  "entity.gigacreeper.giga_boss": "Гигакрипер-Чад",
+  "entity.gigacreeper.guard_creeper": "Крипер-телохранитель",
+  "entity.gigacreeper.mini_creeper": "Мелкий крипер",
+  "entity.gigacreeper.dynamite": "Динамит",
+  "entity.gigacreeper.thrown_sword": "Взрывной меч",
+  "item.gigacreeper.gunpowder_protein": "Протеин из пороха",
+  "item.gigacreeper.gunpowder_protein.tip": "Используй на громоотводе, чтобы призвать босса",
+  "item.gigacreeper.dynamite": "Динамит",
+  "item.gigacreeper.blast_sword": "Взрывной меч Чада",
+  "item.gigacreeper.blast_sword.tip": "Правая кнопка: дорожка взрывов вперёд",
+  "item.gigacreeper.giga_boss_spawn_egg": "Яйцо призыва Гигакрипера-Чада",
+  "boss.gigacreeper.countdown": "§c§lМЕЧ ВЗОРВЁТСЯ ЧЕРЕЗ %s! Беги или прячься за стену!",
+  "advancement.gigacreeper.kill": "Пережить жертву",
+  "advancement.gigacreeper.kill.desc": "Победи Гигакрипера-Чада и переживи его последний взрыв"
+}

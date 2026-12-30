@@ -1,0 +1,17 @@
+{
+  "itemGroup.gigacreeper": "Giga Creeper Chad",
+  "entity.gigacreeper.giga_boss": "Giga Creeper Chad",
+  "entity.gigacreeper.guard_creeper": "Guard Creeper",
+  "entity.gigacreeper.mini_creeper": "Mini Creeper",
+  "entity.gigacreeper.dynamite": "Dynamite",
+  "entity.gigacreeper.thrown_sword": "Blast Sword",
+  "item.gigacreeper.gunpowder_protein": "Gunpowder Protein",
+  "item.gigacreeper.gunpowder_protein.tip": "Use on a lightning rod to summon the boss",
+  "item.gigacreeper.dynamite": "Dynamite",
+  "item.gigacreeper.blast_sword": "Chad's Blast Sword",
+  "item.gigacreeper.blast_sword.tip": "Right click: a trail of explosions",
+  "item.gigacreeper.giga_boss_spawn_egg": "Giga Creeper Chad Spawn Egg",
+  "boss.gigacreeper.countdown": "§c§lTHE SWORD BLOWS IN %s! Run or hide behind a wall!",
+  "advancement.gigacreeper.kill": "Survive the Sacrifice",
+  "advancement.gigacreeper.kill.desc": "Defeat Giga Creeper Chad and survive his last blast"
+}

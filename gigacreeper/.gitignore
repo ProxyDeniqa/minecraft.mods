@@ -1,0 +1,8 @@
+.gradle/
+build/
+run/
+run-test/
+run-client/
+*.log
+.idea/
+*.iml

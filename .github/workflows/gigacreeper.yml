@@ -1,0 +1,38 @@
+name: gigacreeper
+on:
+  push:
+    paths: ['gigacreeper/**', '.github/workflows/gigacreeper.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gigacreeper-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: gigacreeper
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build --console=plain 2>&1 | tee build.log
+          code=${PIPESTATUS[0]}
+          [ $code -eq 0 ] || python3 tools/report.py "Build failed" build.log "error:|went wrong|Could not|symbol:|location:|Caused by"
+          exit $code
+      - uses: actions/upload-artifact@v4
+        with: { name: gigacreeper-jar, path: gigacreeper/build/libs/*.jar }
+      - name: Self-test on a real server
+        run: |
+          mkdir -p run-test && echo eula=true > run-test/eula.txt
+          printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\nmax-tick-time=-1\nspawn-monsters=true\ndifficulty=normal\n' > run-test/server.properties
+          timeout 900 ./gradlew runSelfTest --console=plain 2>&1 | tee test.log
+          python3 tools/report.py "Self-test" test.log "SELFTEST|/ERROR\]|/FATAL\]|Exception|Caused by|Couldn't|error:|went wrong" "SELFTEST DONE problems=0"

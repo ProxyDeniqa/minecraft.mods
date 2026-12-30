@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "gigacreeper:blast_sword"
+    },
+    "title": {
+      "translate": "advancement.gigacreeper.kill"
+    },
+    "description": {
+      "translate": "advancement.gigacreeper.kill.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "gigacreeper:giga_boss"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
