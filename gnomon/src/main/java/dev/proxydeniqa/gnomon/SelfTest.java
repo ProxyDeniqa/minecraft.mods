@@ -24,12 +24,37 @@ final class SelfTest {
         if (ticks == 20) {
             checkData(server);
             run(server, "function gnomon:build/begin");
+        } else if (ticks < 700 && ticks % 100 == 0) {
+            debug(server);
         } else if (ticks == 700) {
             checkTower(server);
             problems.forEach(p -> System.out.println("SELFTEST PROBLEM " + p));
             System.out.println("SELFTEST DONE problems=" + problems.size());
             server.halt(false);
         }
+    }
+
+    private static void debug(MinecraftServer server) {
+        var board = server.getScoreboard();
+        var objective = board.getObjective("gn.v");
+        StringBuilder out = new StringBuilder("SELFTEST INFO t=" + server.getTickCount() + " objective=" + (objective != null));
+        if (objective != null) {
+            for (String name : List.of("#clock", "#b", "#ld", "#m20", "#s1")) {
+                var info = board.getPlayerScoreInfo(net.minecraft.world.scores.ScoreHolder.forNameOnly(name), objective);
+                out.append(' ').append(name).append('=').append(info == null ? "-" : info.value());
+            }
+        }
+        ServerLevel tower = server.getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("gnomon:tower")));
+        if (tower != null) {
+            out.append(" forced=").append(tower.getForcedChunks().size());
+            for (int x = -2; x < 2; x++) {
+                for (int z = -2; z < 2; z++) {
+                    var chunk = tower.getChunkSource().getChunkNow(x, z);
+                    out.append(' ').append(chunk == null ? "null" : chunk.getFullStatus().name()).append(tower.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(x, z)) ? "+" : "-");
+                }
+            }
+        }
+        System.out.println(out);
     }
 
     private void checkData(MinecraftServer server) {
