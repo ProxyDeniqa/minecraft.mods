@@ -58,7 +58,7 @@ final class SelfTest {
     }
 
     private void checkData(MinecraftServer server) {
-        for (String f : List.of("load", "tick", "tower_tick", "f1/run", "f4/spawn", "f10/boss", "player/enter", "item/use")) {
+        for (String f : List.of("load", "tick", "build/begin", "build/f0", "build/f11", "tower_tick", "f1/run", "f4/spawn", "f10/boss", "player/enter", "item/use")) {
             if (server.getFunctions().get(Gnomon.id(f)).isEmpty()) problems.add("function did not load: " + f);
         }
         if (server.getRecipeManager().byKey(Gnomon.id("invite")).isEmpty()) problems.add("recipe did not load: invite");
