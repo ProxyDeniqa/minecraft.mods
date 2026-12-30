@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GAG",
+  "ACA",
+  "GAG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_nugget"
+  },
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "C": {
+   "item": "minecraft:clock"
+  }
+ },
+ "result": {
+  "id": "minecraft:carrot_on_a_stick",
+  "count": 1,
+  "components": {
+   "minecraft:custom_model_data": 7310001,
+   "minecraft:custom_data": {
+    "gnomon": "invite"
+   },
+   "minecraft:unbreakable": {
+    "show_in_tooltip": false
+   },
+   "minecraft:rarity": "rare",
+   "minecraft:custom_name": "{\"translate\": \"gnomon.item.invite\", \"color\": \"gold\", \"italic\": false}",
+   "minecraft:lore": [
+    "{\"translate\": \"gnomon.item.invite.l\", \"color\": \"gray\", \"italic\": false}"
+   ]
+  }
+ }
+}

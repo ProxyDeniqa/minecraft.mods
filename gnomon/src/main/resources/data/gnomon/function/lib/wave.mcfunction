@@ -1,0 +1,46 @@
+scoreboard players add @s gn.t 1
+execute if score @s gn.t matches 2 run data merge entity @s {start_interpolation:0,interpolation_duration:48,transformation:{scale:[14.4f,1f,14.4f]}}
+execute if score @s gn.t matches 8 as @a[distance=2.00..3.40,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 9 as @a[distance=2.45..3.85,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 10 as @a[distance=2.90..4.30,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 11 as @a[distance=3.35..4.75,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 12 as @a[distance=3.80..5.20,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 13 as @a[distance=4.25..5.65,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 14 as @a[distance=4.70..6.10,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 15 as @a[distance=5.15..6.55,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 16 as @a[distance=5.60..7.00,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 17 as @a[distance=6.05..7.45,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 18 as @a[distance=6.50..7.90,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 19 as @a[distance=6.95..8.35,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 20 as @a[distance=7.40..8.80,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 21 as @a[distance=7.85..9.25,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 22 as @a[distance=8.30..9.70,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 23 as @a[distance=8.75..10.15,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 24 as @a[distance=9.20..10.60,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 25 as @a[distance=9.65..11.05,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 26 as @a[distance=10.10..11.50,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 27 as @a[distance=10.55..11.95,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 28 as @a[distance=11.00..12.40,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 29 as @a[distance=11.45..12.85,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 30 as @a[distance=11.90..13.30,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 31 as @a[distance=12.35..13.75,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 32 as @a[distance=12.80..14.20,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 33 as @a[distance=13.25..14.65,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 34 as @a[distance=13.70..15.10,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 35 as @a[distance=14.15..15.55,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 36 as @a[distance=14.60..16.00,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 37 as @a[distance=15.05..16.45,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 38 as @a[distance=15.50..16.90,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 39 as @a[distance=15.95..17.35,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 40 as @a[distance=16.40..17.80,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 41 as @a[distance=16.85..18.25,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 42 as @a[distance=17.30..18.70,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 43 as @a[distance=17.75..19.15,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 44 as @a[distance=18.20..19.60,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 45 as @a[distance=18.65..20.05,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 46 as @a[distance=19.10..20.50,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 47 as @a[distance=19.55..20.95,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 48 as @a[distance=20.00..21.40,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 49 as @a[distance=20.45..21.85,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 50 as @a[distance=20.90..22.30,scores={gn.play=1},nbt={OnGround:1b}] run damage @s 8 gnomon:sunfire
+execute if score @s gn.t matches 52.. run kill @s

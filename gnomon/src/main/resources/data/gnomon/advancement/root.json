@@ -1,0 +1,25 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:carrot_on_a_stick",
+   "components": {
+    "minecraft:custom_model_data": 7310001
+   }
+  },
+  "title": {
+   "translate": "gnomon.adv.root"
+  },
+  "description": {
+   "translate": "gnomon.adv.root.d"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "background": "minecraft:textures/block/deepslate_tiles.png"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

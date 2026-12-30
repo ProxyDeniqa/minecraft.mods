@@ -1,0 +1,67 @@
+{
+ "textures": {
+  "decal_wave": "gnomon:item/decal_wave",
+  "particle": "gnomon:item/decal_wave"
+ },
+ "elements": [
+  {
+   "from": [
+    -16,
+    8,
+    -16
+   ],
+   "to": [
+    32,
+    8.01,
+    32
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#decal_wave"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#decal_wave"
+    }
+   }
+  }
+ ],
+ "gui_light": "front",
+ "display": {
+  "head": {
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "gui": {
+   "rotation": [
+    15,
+    200,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  }
+ }
+}

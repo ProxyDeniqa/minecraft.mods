@@ -1,0 +1,67 @@
+{
+ "textures": {
+  "shadow": "gnomon:item/shadow",
+  "particle": "gnomon:item/shadow"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    8,
+    -16
+   ],
+   "to": [
+    12,
+    8.01,
+    8
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      8,
+      16
+     ],
+     "texture": "#shadow"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      8,
+      16
+     ],
+     "texture": "#shadow"
+    }
+   }
+  }
+ ],
+ "gui_light": "front",
+ "display": {
+  "head": {
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "gui": {
+   "rotation": [
+    15,
+    200,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  }
+ }
+}

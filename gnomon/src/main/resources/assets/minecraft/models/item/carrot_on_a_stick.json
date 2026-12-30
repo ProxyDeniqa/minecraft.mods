@@ -1,0 +1,164 @@
+{
+ "parent": "minecraft:item/handheld_rod",
+ "textures": {
+  "layer0": "minecraft:item/carrot_on_a_stick"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 7310001
+   },
+   "model": "gnomon:item/invite"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310002
+   },
+   "model": "gnomon:item/blade_dawn"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310003
+   },
+   "model": "gnomon:item/blade_dusk"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310004
+   },
+   "model": "gnomon:item/blade_noon"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310005
+   },
+   "model": "gnomon:item/skyshard"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310006
+   },
+   "model": "gnomon:item/princess_dawn"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310007
+   },
+   "model": "gnomon:item/princess_dusk"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310008
+   },
+   "model": "gnomon:item/princess_noon"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310009
+   },
+   "model": "gnomon:item/king"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310010
+   },
+   "model": "gnomon:item/keeper"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310011
+   },
+   "model": "gnomon:item/halo"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310012
+   },
+   "model": "gnomon:item/star"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310013
+   },
+   "model": "gnomon:item/star_dark"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310014
+   },
+   "model": "gnomon:item/sun_true"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310015
+   },
+   "model": "gnomon:item/sun_false"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310016
+   },
+   "model": "gnomon:item/gong"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310017
+   },
+   "model": "gnomon:item/up"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310018
+   },
+   "model": "gnomon:item/down"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310019
+   },
+   "model": "gnomon:item/door"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310020
+   },
+   "model": "gnomon:item/crystal"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310021
+   },
+   "model": "gnomon:item/wick"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310022
+   },
+   "model": "gnomon:item/mask"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310023
+   },
+   "model": "gnomon:item/decal_target"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310024
+   },
+   "model": "gnomon:item/decal_wave"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310025
+   },
+   "model": "gnomon:item/shadow_hand"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310026
+   },
+   "model": "gnomon:item/sunbeam"
+  }
+ ]
+}

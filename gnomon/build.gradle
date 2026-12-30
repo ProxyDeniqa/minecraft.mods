@@ -1,0 +1,35 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = mod_version
+group = 'dev.proxydeniqa'
+base { archivesName = "gnomon-neoforge-${minecraft_version}" }
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+
+neoForge {
+    version = neo_version
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        selfTest {
+            server()
+            programArgument '--nogui'
+            gameDirectory = file('run-test')
+            systemProperty 'gnomon.selftest', 'true'
+        }
+    }
+    mods { gnomon { sourceSet sourceSets.main } }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def props = [mod_version: mod_version, neo_version: neo_version, minecraft_version: minecraft_version]
+    inputs.properties props
+    expand props
+    from 'src/main/templates'
+    into 'build/generated/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata

@@ -1,0 +1,2 @@
+execute positioned 8.00 173 13.49 facing 0.5 160 0.5 rotated ~ 0 run function gnomon:f3/sun_true
+execute positioned 0.5 160.03 0.5 rotated 150 0 run function gnomon:f3/shadow

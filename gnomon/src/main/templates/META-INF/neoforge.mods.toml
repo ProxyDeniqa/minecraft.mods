@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="gnomon"
+version="${mod_version}"
+displayName="Gnomon: Tower of False Stars"
+logoFile="gnomon_logo.png"
+description='''
+Башня с десятью испытаниями, ложными звёздами, тремя Принцессами Солнца и Королём-Полднем на вершине.
+A tower of ten trials, false stars, three Princesses of the Sun and the Noon King at the top.
+'''
+
+[[dependencies.gnomon]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.80,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.gnomon]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"

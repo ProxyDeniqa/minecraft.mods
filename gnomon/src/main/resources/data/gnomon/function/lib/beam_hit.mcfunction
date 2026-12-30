@@ -1,0 +1,10 @@
+execute positioned ^ ^ ^2 as @a[distance=..1.2,scores={gn.play=1}] run damage @s 6 gnomon:sunfire
+execute positioned ^ ^ ^4 as @a[distance=..1.2,scores={gn.play=1}] run damage @s 6 gnomon:sunfire
+execute positioned ^ ^ ^6 as @a[distance=..1.2,scores={gn.play=1}] run damage @s 6 gnomon:sunfire
+execute positioned ^ ^ ^8 as @a[distance=..1.2,scores={gn.play=1}] run damage @s 6 gnomon:sunfire
+execute positioned ^ ^ ^10 as @a[distance=..1.2,scores={gn.play=1}] run damage @s 6 gnomon:sunfire
+execute positioned ^ ^ ^12 as @a[distance=..1.2,scores={gn.play=1}] run damage @s 6 gnomon:sunfire
+execute positioned ^ ^ ^14 as @a[distance=..1.2,scores={gn.play=1}] run damage @s 6 gnomon:sunfire
+execute positioned ^ ^ ^16 as @a[distance=..1.2,scores={gn.play=1}] run damage @s 6 gnomon:sunfire
+execute positioned ^ ^ ^18 as @a[distance=..1.2,scores={gn.play=1}] run damage @s 6 gnomon:sunfire
+execute positioned ^ ^ ^20 as @a[distance=..1.2,scores={gn.play=1}] run damage @s 6 gnomon:sunfire

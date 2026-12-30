@@ -1,0 +1,13 @@
+{
+ "type": "gnomon:tower",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "gnomon:tower",
+   "lakes": false,
+   "features": false,
+   "layers": [],
+   "structure_overrides": []
+  }
+ }
+}

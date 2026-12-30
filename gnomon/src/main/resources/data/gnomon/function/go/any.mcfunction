@@ -1,0 +1,12 @@
+execute if score @s gn.to matches 0 run return run function gnomon:go/f0
+execute if score @s gn.to matches 1 run return run function gnomon:go/f1
+execute if score @s gn.to matches 2 run return run function gnomon:go/f2
+execute if score @s gn.to matches 3 run return run function gnomon:go/f3
+execute if score @s gn.to matches 4 run return run function gnomon:go/f4
+execute if score @s gn.to matches 5 run return run function gnomon:go/f5
+execute if score @s gn.to matches 6 run return run function gnomon:go/f6
+execute if score @s gn.to matches 7 run return run function gnomon:go/f7
+execute if score @s gn.to matches 8 run return run function gnomon:go/f8
+execute if score @s gn.to matches 9 run return run function gnomon:go/f9
+execute if score @s gn.to matches 10 run return run function gnomon:go/f10
+execute if score @s gn.to matches 11 run return run function gnomon:go/f11

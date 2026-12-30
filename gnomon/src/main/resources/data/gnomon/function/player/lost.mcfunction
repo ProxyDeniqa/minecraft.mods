@@ -1,0 +1,1 @@
+function gnomon:player/restore

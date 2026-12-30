@@ -1,0 +1,39 @@
+name: gnomon
+on:
+  push:
+    paths: ['gnomon/**', '.github/workflows/gnomon.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gnomon-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: gnomon
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        run: |
+          chmod +x gradlew
+          set +e
+          ./gradlew build --console=plain 2>&1 | tee build.log
+          code=${PIPESTATUS[0]}
+          [ $code -eq 0 ] || python3 ../.github/report.py "Build failed" build.log
+          exit $code
+      - uses: actions/upload-artifact@v4
+        with: { name: gnomon-jar, path: gnomon/build/libs/*.jar }
+      - name: Self-test on a real server
+        run: |
+          mkdir -p run-test && echo eula=true > run-test/eula.txt
+          printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\nmax-tick-time=-1\n' > run-test/server.properties
+          timeout 900 ./gradlew runSelfTest --console=plain 2>&1 | tee test.log
+          python3 ../.github/report.py "Self-test" test.log --selftest

@@ -1,0 +1,10 @@
+execute if score @s gn.floor matches 1 run function gnomon:f1/try
+execute if score @s gn.floor matches 2 run function gnomon:f2/try
+execute if score @s gn.floor matches 3 run function gnomon:f3/try
+execute if score @s gn.floor matches 4 run function gnomon:f4/try
+execute if score @s gn.floor matches 5 run function gnomon:f5/try
+execute if score @s gn.floor matches 6 run function gnomon:f6/try
+execute if score @s gn.floor matches 7 run function gnomon:f7/try
+execute if score @s gn.floor matches 8 run function gnomon:f8/try
+execute if score @s gn.floor matches 9 run function gnomon:f9/try
+execute if score @s gn.floor matches 10 run function gnomon:f10/try

@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[custom_model_data=7310001,custom_data={gnomon:"invite"},unbreakable={show_in_tooltip:false},rarity="rare",custom_name='{"translate": "gnomon.item.invite", "color": "gold", "italic": false}',lore=['{"translate": "gnomon.item.invite.l", "color": "gray", "italic": false}']]
