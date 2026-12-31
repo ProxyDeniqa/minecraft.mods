@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " DB",
+  " BD",
+  "S  "
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "B": {
+   "item": "minecraft:blue_ice"
+  },
+  "S": {
+   "item": "minecraft:blaze_rod"
+  }
+ },
+ "result": {
+  "id": "newyear:blizzard_staff",
+  "count": 1
+ }
+}

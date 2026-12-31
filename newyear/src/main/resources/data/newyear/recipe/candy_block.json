@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CC",
+  "CC"
+ ],
+ "key": {
+  "C": {
+   "item": "newyear:candy_cane"
+  }
+ },
+ "result": {
+  "id": "newyear:candy_block",
+  "count": 1
+ }
+}

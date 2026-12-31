@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " W",
+  "RR",
+  "WW"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:white_wool"
+  },
+  "R": {
+   "item": "minecraft:red_wool"
+  }
+ },
+ "result": {
+  "id": "newyear:santa_hat",
+  "count": 1
+ }
+}

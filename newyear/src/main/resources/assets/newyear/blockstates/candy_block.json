@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "newyear:block/candy_block"
+  },
+  "axis=x": {
+   "model": "newyear:block/candy_block",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z": {
+   "model": "newyear:block/candy_block",
+   "x": 90
+  }
+ }
+}

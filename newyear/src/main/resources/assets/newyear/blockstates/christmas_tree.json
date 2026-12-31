@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "half=lower": {
+   "model": "newyear:block/christmas_tree_lower"
+  },
+  "half=upper": {
+   "model": "newyear:block/christmas_tree_upper"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LDL",
+  "BBB",
+  "WWW"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lapis_lazuli"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "B": {
+   "item": "minecraft:light_blue_wool"
+  },
+  "W": {
+   "item": "minecraft:white_wool"
+  }
+ },
+ "result": {
+  "id": "newyear:snow_maiden_hat",
+  "count": 1
+ }
+}

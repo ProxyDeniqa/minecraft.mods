@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RRR",
+  "PPP",
+  "PGP"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:firework_rocket"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "G": {
+   "item": "minecraft:gunpowder"
+  }
+ },
+ "result": {
+  "id": "newyear:salute",
+  "count": 2
+ }
+}

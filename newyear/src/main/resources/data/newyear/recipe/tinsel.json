@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "NSN",
+  "S S",
+  "NSN"
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:gold_nugget"
+  },
+  "S": {
+   "item": "minecraft:string"
+  }
+ },
+ "result": {
+  "id": "newyear:tinsel",
+  "count": 1
+ }
+}

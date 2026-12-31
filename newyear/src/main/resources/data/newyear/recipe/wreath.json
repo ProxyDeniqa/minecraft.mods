@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LLL",
+  "LRL",
+  "LLL"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:spruce_leaves"
+  },
+  "R": {
+   "item": "minecraft:red_dye"
+  }
+ },
+ "result": {
+  "id": "newyear:wreath",
+  "count": 2
+ }
+}

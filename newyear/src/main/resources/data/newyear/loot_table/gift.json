@@ -1,0 +1,279 @@
+{
+ "type": "minecraft:gift",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "newyear:mandarin",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:gingerbread",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:candy_cane",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:cocoa",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:olivier",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:sparkler",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:ice_ball",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 12
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:gift_wrap",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:salute",
+     "weight": 4
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "newyear:santa_hat",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:elf_hat",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:deer_antlers",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:snow_maiden_hat",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:red_scarf",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:blue_scarf",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:tinsel",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:mittens",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:skates",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:gift_sack",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:sled",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:candy_sword",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:garland",
+     "weight": 6,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 10
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "newyear:wreath",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:emerald",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:golden_apple",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:experience_bottle",
+     "weight": 6,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 10
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_ingot",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 10
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:music_disc_wait",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:enchanted_golden_apple",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "newyear"
+version = "1.0.0"
+displayName = "Новогодняя метель"
+description = '''Снег и метели по всему миру, новогодний наряд с отдельным инвентарём, сани, коньки, ледяное оружие, ёлка, Дед Мороз и салют ровно в полночь.'''
+
+[[mixins]]
+config = "newyear.mixins.json"
+
+[[dependencies.newyear]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.newyear]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"

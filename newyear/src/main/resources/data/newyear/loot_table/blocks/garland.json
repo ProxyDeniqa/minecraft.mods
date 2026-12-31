@@ -1,0 +1,105 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "newyear:garland",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "add": true,
+       "count": 1,
+       "conditions": [
+        {
+         "condition": "minecraft:block_state_property",
+         "block": "newyear:garland",
+         "properties": {
+          "north": "true"
+         }
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_count",
+       "add": true,
+       "count": 1,
+       "conditions": [
+        {
+         "condition": "minecraft:block_state_property",
+         "block": "newyear:garland",
+         "properties": {
+          "south": "true"
+         }
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_count",
+       "add": true,
+       "count": 1,
+       "conditions": [
+        {
+         "condition": "minecraft:block_state_property",
+         "block": "newyear:garland",
+         "properties": {
+          "east": "true"
+         }
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_count",
+       "add": true,
+       "count": 1,
+       "conditions": [
+        {
+         "condition": "minecraft:block_state_property",
+         "block": "newyear:garland",
+         "properties": {
+          "west": "true"
+         }
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_count",
+       "add": true,
+       "count": 1,
+       "conditions": [
+        {
+         "condition": "minecraft:block_state_property",
+         "block": "newyear:garland",
+         "properties": {
+          "up": "true"
+         }
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_count",
+       "add": true,
+       "count": 1,
+       "conditions": [
+        {
+         "condition": "minecraft:block_state_property",
+         "block": "newyear:garland",
+         "properties": {
+          "down": "true"
+         }
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_count",
+       "add": true,
+       "count": -1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

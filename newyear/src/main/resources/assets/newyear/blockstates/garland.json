@@ -1,0 +1,57 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "newyear:block/garland"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "newyear:block/garland",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "newyear:block/garland",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "newyear:block/garland",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "true"
+   },
+   "apply": {
+    "model": "newyear:block/garland",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "true"
+   },
+   "apply": {
+    "model": "newyear:block/garland",
+    "x": 90
+   }
+  }
+ ]
+}

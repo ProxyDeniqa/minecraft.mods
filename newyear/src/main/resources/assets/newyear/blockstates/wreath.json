@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "newyear:block/wreath",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "newyear:block/wreath",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "newyear:block/wreath",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "newyear:block/wreath",
+   "y": 270
+  }
+ }
+}

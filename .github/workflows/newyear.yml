@@ -1,0 +1,55 @@
+name: newyear
+on:
+  push:
+    paths: ['newyear/**', '.github/workflows/newyear.yml']
+  workflow_dispatch:
+permissions:
+  contents: write   # чтобы положить готовый .jar и снимки в newyear/dist этой же ветки
+concurrency:
+  group: newyear-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: newyear
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build --console=plain 2>&1 | tee build.log
+          code=${PIPESTATUS[0]}
+          [ $code -eq 0 ] || python3 tools/report.py "Build failed" build.log "error:|went wrong|Could not|symbol:|location:|Caused by"
+          exit $code
+      - uses: actions/upload-artifact@v4
+        with: { name: newyear-jar, path: newyear/build/libs/*.jar }
+      - name: Self-test on a real server
+        run: |
+          mkdir -p run-test && echo eula=true > run-test/eula.txt
+          printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\nmax-tick-time=-1\nspawn-monsters=false\ndifficulty=normal\n' > run-test/server.properties
+          timeout 900 ./gradlew runSelfTest --console=plain 2>&1 | tee test.log
+          python3 tools/report.py "Self-test" test.log "SELFTEST|/ERROR\]|/FATAL\]|Exception|Caused by|Couldn't|error:|went wrong" "SELFTEST DONE problems=0"
+      - name: Client test (render)
+        if: success() || failure()
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick >/dev/null
+          mkdir -p run-client/saves && cp -r run-test/world run-client/saves/world && rm -f run-client/saves/world/session.lock
+          printf 'onboardAccessibility:false\ntutorialStep:none\npauseOnLostFocus:false\nskipMultiplayerWarning:true\nrenderDistance:6\nmaxFps:30\nnarrator:0\nguiScale:3\nlang:ru_ru\n' > run-client/options.txt
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 800 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientTest --console=plain 2>&1 | tee client.log
+          python3 tools/report.py "Client test" client.log "CLIENTTEST|/FATAL\]|newyear.*(missing|Missing|Unable)|Missing.*newyear|Exception|Caused by|crash|error:|went wrong" "CLIENTTEST DONE"
+      - name: Put the jar and screenshots into newyear/dist
+        if: always()
+        run: |
+          rm -rf dist && mkdir -p dist
+          cp build/libs/*.jar dist/ || true
+          for f in run-client/screenshots/*.png; do [ -f "$f" ] && convert "$f" -quality 88 "dist/$(basename "${f%.png}").jpg"; done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f dist && git commit -qm "[newyear] Готовая сборка и снимки" && git push || echo "nothing to push"

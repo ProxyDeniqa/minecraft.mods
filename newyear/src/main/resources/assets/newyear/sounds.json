@@ -1,0 +1,23 @@
+{
+ "wind": {
+  "subtitle": "subtitles.newyear.wind",
+  "sounds": [
+   "newyear:wind"
+  ]
+ },
+ "bells": {
+  "subtitle": "subtitles.newyear.bells",
+  "sounds": [
+   "newyear:bells"
+  ]
+ },
+ "jingle": {
+  "subtitle": "subtitles.newyear.jingle",
+  "sounds": [
+   {
+    "name": "newyear:jingle",
+    "stream": true
+   }
+  ]
+ }
+}

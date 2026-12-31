@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BWB",
+  "  B"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:blue_wool"
+  },
+  "W": {
+   "item": "minecraft:white_wool"
+  }
+ },
+ "result": {
+  "id": "newyear:blue_scarf",
+  "count": 1
+ }
+}
