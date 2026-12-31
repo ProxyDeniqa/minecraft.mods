@@ -37,7 +37,7 @@ class Icon:
             for y in range(s.n):
                 if (x-cx)**2+(y-cy)**2<=r*r: s.px(x,y,col)
         return s
-    def finish(s, shade=True):
+    def finish(s, shade=True, rim=0.38):
         src=s.im.copy(); q=src.load(); n=s.n
         op=lambda x,y: 0<=x<n and 0<=y<n and q[x,y][3]>0
         for x in range(n):
@@ -50,10 +50,10 @@ class Icon:
                         s.p[x,y]=mul(q[x,y],f)
                 else:
                     near=[q[x+a,y+b] for a,b in((1,0),(-1,0),(0,1),(0,-1)) if op(x+a,y+b)]
-                    if near: s.p[x,y]=mul(near[0],0.38)
+                    if near: s.p[x,y]=mul(near[0],rim)
         return s.im
-def icon(name, ic, handheld=False, shade=True):
-    save(ic.finish(shade), f"textures/item/{name}.png")
+def icon(name, ic, handheld=False, shade=True, rim=0.38):
+    save(ic.finish(shade, rim), f"textures/item/{name}.png")
     js(f"models/item/{name}.json", {"parent":"minecraft:item/"+("handheld" if handheld else "generated"),"textures":{"layer0":f"newyear:item/{name}"}})
 
 def cone_hat(main, dark, tip, brim):
@@ -104,7 +104,7 @@ for k in range(9):
 i.line(3,8,7,12,GREEN).line(4,8,7,11,GREEN).line(2,13,4,11,BROWN).line(1,14,2,13,GOLD); icon("candy_sword",i,True)
 i=Icon(); i.line(2,14,9,7,LBLUE).line(3,14,9,8,BLUE)
 for a,b in((0,-3),(0,3),(3,0),(-3,0),(2,2),(-2,-2),(2,-2),(-2,2)): i.line(11,5,11+a,5+b,ICE)
-i.px(11,5,WHITE).px(10,5,WHITE).px(11,4,WHITE); icon("blizzard_staff",i,True)
+i.px(11,5,WHITE).px(10,5,WHITE).px(11,4,WHITE); icon("blizzard_staff",i,True,rim=0.72)
 i=Icon(); i.disc(7.5,7.5,4.6,ICE).disc(6.3,6.3,1.8,WHITE); i.line(8,9,11,9,LBLUE).line(9,6,9,11,LBLUE); icon("ice_ball",i)
 i=Icon(); i.line(1,13,13,13,STEEL).line(13,13,15,10,STEEL).line(15,10,14,8,STEEL)
 for x in(4,10): i.rows(10,[(x,x)]*3,DBROWN)
@@ -147,11 +147,11 @@ def needles(x,y,r):
     return mul(c("2c8a45"),v)
 def needle_edge(x,y,r):
     p=needles(x,y,r); d=(x*5+3)%4
-    if y<3+ (x*3)%3: return mul(WHITE,0.92+0.08*r.random())
+    if y<1+ (x*3)%3: return mul(WHITE,0.92+0.08*r.random())
     if y>15-d: return mul(p,0.62)
     return p
 tex("tree_side",32,16,needle_edge,2)
-tex("tree_top",32,32,lambda x,y,r: mul(WHITE,0.9+0.1*r.random()) if r.random()<0.72 else needles(x,y,r),3)
+tex("tree_top",32,32,lambda x,y,r: mul(WHITE,0.9+0.1*r.random()) if r.random()<0.5 else needles(x,y,r),3)
 tex("tree_bottom",32,32,lambda x,y,r: mul(needles(x,y,r),0.6),3)
 tex("tree_trunk",16,16,lambda x,y,r: mul(c("6d4526"),0.75+0.35*((x*5)%7/7)+0.08*r.random()))
 def pot(x,y,r):
@@ -271,7 +271,8 @@ def art(base,face,rows,pal):
         if f==face and y<len(rows) and x<len(rows[y]) and rows[y][x] in pal: return pal[rows[y][x]]
         return b(f,x,y,w,h,r)
     return fn
-kok=art(BLUE,"front",["...gwwg...","..gwiiwg..",".gwiwwiwg.","gwiwiiwiwg","gwwiwwiwwg","gggggggggg"],{"g":GOLD,"w":WHITE,"i":ICE})
+kok=art(BLUE,"front",["gggggg","gbwwbg","gwiiwg"],{"g":GOLD,"w":WHITE,"i":ICE,"b":LBLUE})
+kok2=art(BLUE,"front",["ggbwiiwbgg","gwbbwwbbwg","gggggggggg"],{"g":GOLD,"w":WHITE,"i":ICE,"b":LBLUE})
 mit=art(RED,"front",["w..w",".ww.",".ww.","w..w"],{"w":WHITE})
 star=art(RED,"back",["........","...gg...","..gggg..","gggggggg",".gggggg.","..gggg..",".gg..gg.","........"],{"g":GOLD})
 face=art(SKIN,"front",["ssssssss","ssssssss","ssssssss","wwwsswww","sebssbes","sssnnsss","wwwwwwww","wwwwwwww"],{"w":WHITE,"e":WHITE,"b":c("2b5fa8"),"n":PINK})
@@ -288,7 +289,7 @@ Z=(0,0,0)
 OUTFIT={
  "santa_hat":(Z,hat(RED,fur,fur)),
  "elf_hat":(Z,hat(GREEN,flat(GOLD),stripes(RED,GREEN))+[B(3.8,-6,-1,3,2,1,flat(SKIN),0,(0,-.4,-.35)),B(-6.8,-6,-1,3,2,1,flat(SKIN),0,(0,.4,.35))]),
- "snow_maiden_hat":(Z,[B(-5,-14,-5.2,10,6,1,kok,0),B(-5,-8.4,-5,10,2,10,fur),B(-4,-10,-4,8,2,8,velvet(BLUE),.3),B(3,-6,-5.4,1,4,1,flat(ICE)),B(-4,-6,-5.4,1,4,1,flat(ICE))]),
+ "snow_maiden_hat":(Z,[B(-5,-11,-5.2,10,3,1,kok2,0),B(-3,-14,-5.2,6,3,1,kok,0),B(-5,-8.4,-5,10,2,10,fur),B(-4,-10,-4,8,2,8,velvet(BLUE),.3),B(3,-6,-5.4,1,4,1,flat(ICE)),B(-4,-6,-5.4,1,4,1,flat(ICE))]),
  "deer_antlers":(Z,[B(-4,-8,-1,8,2,2,flat(RED),.5),B(-1,-4,-6,2,2,2,flat(c("ff3030")),.1)]+ant(1)+ant(-1)),
  "red_scarf":(Z,scf(RED,WHITE)),"blue_scarf":(Z,scf(BLUE,ICE)),
  "tinsel":(Z,[B(-5,-1,-3,10,2,6,tins),B(1.5,1,-3.4,2,9,1,tins),B(-3.5,1,-3.4,2,9,1,tins)]),

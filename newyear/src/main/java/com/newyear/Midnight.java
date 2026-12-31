@@ -68,6 +68,11 @@ public final class Midnight {
         return show > 0;
     }
 
+    /** Перед полуночью и во время салюта метели не нужны: за туманом ничего не видно. */
+    public static boolean needsClearView() {
+        return show > 0 || lastShown < 240L;
+    }
+
     private static void tick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         if (show > 0) salute(server);
@@ -105,6 +110,7 @@ public final class Midnight {
 
     private static void start(MinecraftServer server, int year) {
         show = 1300;
+        Winter.get(server).calm(server);
         lastShown = Long.MAX_VALUE;
         if (Config.NIGHT.get()) {
             ServerLevel level = server.overworld();

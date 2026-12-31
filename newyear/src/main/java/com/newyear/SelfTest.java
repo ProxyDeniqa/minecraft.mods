@@ -124,10 +124,12 @@ public final class SelfTest {
         if (tick == 420) {
             check("salute fired, rockets at once " + rockets, rockets > 0);
             check("salute is used up", level.getBlockState(salute).isAir());
+            Winter.get(level.getServer()).blizzard(level.getServer(), 600);
             Midnight.rehearse();
         }
         if (tick > 420 && tick < 1000 && Midnight.showRunning()) {
             LOG.info("SELFTEST ok midnight came at tick {}", tick);
+            check("blizzard stops for the show", !SnowState.blizzard);
             check("night for the show " + level.getDayTime() % 24000L, level.getDayTime() % 24000L > 13000L);
             tick = 100000;
         }

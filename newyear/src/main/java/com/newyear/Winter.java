@@ -96,6 +96,12 @@ public final class Winter extends SavedData {
         server.getPlayerList().broadcastSystemMessage(Component.translatable("msg.newyear.blizzard"), true);
     }
 
+    public void calm(MinecraftServer server) {
+        if (!SnowState.blizzard) return;
+        this.blizzardEnd = 0;
+        this.push(server);
+    }
+
     private static void tick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         ServerLevel level = server.overworld();
@@ -108,8 +114,8 @@ public final class Winter extends SavedData {
             }
             if (w.on && Config.ALWAYS_SNOW.get() && !level.isRaining() && level.getLevelData() instanceof ServerLevelData data
                     && data.getClearWeatherTime() <= 0 && !data.isRaining()) level.setWeatherParameters(0, 24000, true, false);
-            if (w.on && Config.BLIZZARDS.get() && !SnowState.blizzard) {
-                if (w.nextBlizzard <= w.blizzardEnd) {
+            if (w.on && Config.BLIZZARDS.get() && !SnowState.blizzard && !Midnight.needsClearView()) {
+                if (w.nextBlizzard <= w.blizzardEnd || w.nextBlizzard == 0) {
                     int pause = Config.BLIZZARD_PAUSE.get() * 1200;
                     w.nextBlizzard = now + pause / 2 + level.random.nextInt(pause);
                     w.setDirty();

@@ -43,6 +43,7 @@ public final class SelfTestClient {
         if (++ticks < 100) return;
         if (ticks == 100) mc.setScreen(null);
         mc.options.hideGui = true;
+        if (shot == 3 && wait == 15) mc.setScreen(new InventoryScreen(mc.player));
         if (wait-- > 0) return;
         if (shot >= 0) {
             Screenshot.grab(mc.gameDirectory, SHOTS[shot] + ".png", mc.getMainRenderTarget(), c -> {});
@@ -55,9 +56,8 @@ public final class SelfTestClient {
             return;
         }
         String s = SHOTS[shot];
-        wait = s.startsWith("8") ? 130 : s.startsWith("9") ? 150 : 45;
+        wait = s.startsWith("8") ? 130 : s.startsWith("9") ? 280 : 45;
         mc.options.setCameraType(s.startsWith("1_") || s.startsWith("10") ? CameraType.THIRD_PERSON_FRONT : s.startsWith("2") || s.startsWith("7") ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
-        if (s.startsWith("4")) mc.setScreen(new InventoryScreen(mc.player));
         mc.getSingleplayerServer().execute(() -> {
             try {
                 ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
@@ -83,7 +83,7 @@ public final class SelfTestClient {
             for (int x = -14; x <= 14; x++) for (int z = -14; z <= 14; z++) for (int h = 0; h < 12; h++) level.setBlockAndUpdate(new BlockPos(x0 + x, -60 + h, z0 + z), Blocks.AIR.defaultBlockState());
             for (int i = 0; i < 6; i++) for (int x = -14; x <= 14; x++) for (int z = -14; z <= 14; z++) Winter.column(level, x0 + x, z0 + z, true);
         }
-        p.setGameMode(GameType.CREATIVE);
+        p.setGameMode(s.startsWith("4") ? GameType.SURVIVAL : GameType.CREATIVE);
         p.getAbilities().flying = false;
         p.onUpdateAbilities();
         p.teleportTo(level, x0 + 0.5D, y + 0.4D, z0 + 0.5D, 180.0F, 8.0F);
