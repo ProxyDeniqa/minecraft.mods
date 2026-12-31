@@ -20,6 +20,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.ServerLevelData;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -66,6 +74,7 @@ public final class Winter extends SavedData {
         });
         NeoForge.EVENT_BUS.addListener(Winter::tick);
         NeoForge.EVENT_BUS.addListener(Winter::commands);
+        NeoForge.EVENT_BUS.addListener(Winter::scoop);
     }
 
     /** Обновить общее состояние и разослать игрокам. */
@@ -160,7 +169,8 @@ public final class Winter extends SavedData {
             return;
         }
         if (top.getY() >= level.getMaxBuildHeight() || level.getBrightness(LightLayer.BLOCK, top) >= 10) return;
-        if (state.isAir()) {
+        // низкая трава прячется под снегом
+        if (state.isAir() || state.is(Blocks.SHORT_GRASS) || state.is(Blocks.FERN) || state.is(Blocks.DEAD_BUSH)) {
             BlockState snow = Blocks.SNOW.defaultBlockState();
             if (snow.canSurvive(level, top)) level.setBlockAndUpdate(top, snow);
         } else if (state.is(Blocks.SNOW)) {
@@ -178,6 +188,21 @@ public final class Winter extends SavedData {
                 level.setBlockAndUpdate(top, more);
             }
         }
+    }
+
+    /** Пустая рука + Shift + ПКМ по снегу: слепить снежок, слой снега уменьшится. */
+    private static void scoop(PlayerInteractEvent.RightClickBlock event) {
+        Player player = event.getEntity();
+        BlockState state = event.getLevel().getBlockState(event.getPos());
+        if (event.getHand() != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()
+                || !state.is(Blocks.SNOW) || !player.mayBuild() || !event.getLevel().mayInteract(player, event.getPos())) return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        if (!(player instanceof ServerPlayer sp)) return;
+        int n = state.getValue(SnowLayerBlock.LAYERS);
+        event.getLevel().setBlockAndUpdate(event.getPos(), n > 1 ? state.setValue(SnowLayerBlock.LAYERS, n - 1) : Blocks.AIR.defaultBlockState());
+        event.getLevel().playSound(null, event.getPos(), SoundEvents.SNOW_BREAK, SoundSource.PLAYERS, 0.8F, 1.2F);
+        Midnight.give(sp, new ItemStack(Items.SNOWBALL, 2));
     }
 
     private void moroz(ServerLevel level) {

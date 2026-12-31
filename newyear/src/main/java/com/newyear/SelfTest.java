@@ -151,6 +151,18 @@ public final class SelfTest {
         level.setBlockAndUpdate(p.east(), Blocks.STONE.defaultBlockState());
         for (int i = 0; i < 6; i++) Winter.column(level, 10, 10, true);
         check("drift at a wall", level.getBlockState(p).getValue(SnowLayerBlock.LAYERS) > Config.LAYERS.get());
+        BlockPos tuft = new BlockPos(24, y, 24);
+        level.setBlockAndUpdate(tuft, Blocks.SHORT_GRASS.defaultBlockState());
+        Winter.column(level, 24, 24, true);
+        check("snow covers short grass", level.getBlockState(tuft).is(Blocks.SNOW));
+        player.getInventory().clearContent();
+        player.setShiftKeyDown(true);
+        player.setPos(24.5D, y, 22.5D);
+        net.neoforged.neoforge.common.CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, tuft, new BlockHitResult(Vec3.atCenterOf(tuft), Direction.UP, tuft, false));
+        check("snowballs from snow " + count(Items.SNOWBALL), count(Items.SNOWBALL) == 2 && level.getBlockState(tuft).isAir());
+        player.setShiftKeyDown(false);
+        player.setPos(0.5D, y, 0.5D);
+        player.getInventory().clearContent();
         // дорожка не засыпает рельсы
         level.setBlockAndUpdate(new BlockPos(20, y, 20), Blocks.RAIL.defaultBlockState());
         Winter.column(level, 20, 20, true);

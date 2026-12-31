@@ -72,6 +72,7 @@
  "msg.newyear.from": "От: %s",
  "msg.newyear.no_sack": "Мешок не надет",
  "msg.newyear.minutes": "До Нового года %s мин.!",
+ "msg.newyear.bar": "До Нового года %s",
  "msg.newyear.happy": "С Новым годом!",
  "msg.newyear.happy_sub": "Счастья в %s году",
  "msg.newyear.cmd_winter_on": "Зима включена",

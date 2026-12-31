@@ -42,7 +42,7 @@ public final class SelfTestClient {
         if (mc.level == null || mc.player == null || mc.getSingleplayerServer() == null) return;
         if (shot >= SHOTS.length || ++ticks < 100) return;
         if (ticks == 100) mc.setScreen(null);
-        mc.options.hideGui = true;
+        mc.options.hideGui = shot != 8;
         if (shot == 3 && wait == 15) mc.setScreen(new InventoryScreen(mc.player));
         if (wait-- > 0) return;
         if (shot >= 0) {
@@ -121,7 +121,7 @@ public final class SelfTestClient {
         if (s.startsWith("9")) {
             Winter.get(level.getServer()).setOn(level.getServer(), true);
             Midnight.rehearse();
-            p.teleportTo(level, x0 + 0.5D, y + 0.4D, z0 + 6.5D, 180.0F, -28.0F);
+            p.teleportTo(level, x0 + 0.5D, y + 0.4D, z0 + 6.5D, 180.0F, -32.0F);
             for (int i = 0; i < 6; i++) {
                 BlockPos b = o.offset(-9 + i * 3, 0, -6);
                 level.setBlockAndUpdate(b, ModBlocks.SALUTE.get().defaultBlockState());

@@ -8,6 +8,10 @@ import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -30,7 +34,10 @@ import java.time.DateTimeException;
 import java.time.Duration;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 /** Обратный отсчёт и салют в полночь по настоящим часам. */
 public final class Midnight {
@@ -38,11 +45,18 @@ public final class Midnight {
     private static ZonedDateTime target;
     private static long lastShown = Long.MAX_VALUE;
     private static int show;
+    private static String digits = "";
+    private static final Map<UUID, Vec3[]> SKY = new HashMap<>();
+    private static final ServerBossEvent BAR = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_20);
+    /** цифры 3x5, строка на цифру, каждый символ это ряд из трёх точек */
+    private static final String[] GLYPH = {"75557", "26227", "71747", "71717", "55711", "74717", "74757", "71122", "75757", "75717"};
 
     static void init() {
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> {
             target = null;
             show = 0;
+            SKY.clear();
+            BAR.removeAllPlayers();
             lastShown = Long.MAX_VALUE;
         });
         NeoForge.EVENT_BUS.addListener(Midnight::tick);
@@ -93,6 +107,7 @@ public final class Midnight {
         }
         long left = (ms + 999) / 1000;
         if (left == lastShown) return;
+        bar(server, left);
         long before = lastShown;
         lastShown = left;
         if (left <= 10) {
@@ -110,6 +125,9 @@ public final class Midnight {
 
     private static void start(MinecraftServer server, int year) {
         show = 1300;
+        BAR.removeAllPlayers();
+        digits = String.valueOf(year);
+        SKY.clear();
         Winter.get(server).calm(server);
         lastShown = Long.MAX_VALUE;
         if (Config.NIGHT.get()) {
@@ -131,6 +149,7 @@ public final class Midnight {
 
     private static void salute(MinecraftServer server) {
         show--;
+        if (show > 500 && show % 10 == 0) for (ServerPlayer p : server.getPlayerList().getPlayers()) year(p);
         // в конце залпы чаще
         if (show % (show < 200 ? 5 : 14) != 0) return;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
@@ -140,6 +159,35 @@ public final class Midnight {
             double a = r.nextDouble() * Math.PI * 2.0D, d = 10.0D + r.nextDouble() * 18.0D;
             double x = p.getX() + Math.cos(a) * d, z = p.getZ() + Math.sin(a) * d;
             launch(level, x, Math.max(p.getY(), level.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(x), (int) Math.floor(z))) + 8.0D, z, 1 + r.nextInt(2));
+        }
+    }
+
+    /** Полоска с таймером в последний час. */
+    private static void bar(MinecraftServer server, long left) {
+        if (left > 3600L) {
+            BAR.removeAllPlayers();
+            return;
+        }
+        BAR.setName(Component.translatable("msg.newyear.bar", String.format("%d:%02d", left / 60, left % 60)).withStyle(ChatFormatting.GOLD));
+        BAR.setProgress(Math.min(1.0F, left / 3600.0F));
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (!BAR.getPlayers().contains(p)) BAR.addPlayer(p);
+    }
+
+    /** Год огоньками в небе, у каждого там, куда он смотрел в полночь. */
+    private static void year(ServerPlayer p) {
+        if (p.serverLevel().dimensionType().hasCeiling()) return;
+        Vec3[] at = SKY.computeIfAbsent(p.getUUID(), k -> {
+            Vec3 ahead = Vec3.directionFromRotation(0.0F, p.getYRot());
+            return new Vec3[]{p.position().add(ahead.scale(26.0D)).add(0.0D, 20.0D, 0.0D), new Vec3(-ahead.z, 0.0D, ahead.x)};
+        });
+        double step = 1.3D, width = (digits.length() * 4 - 1) * step;
+        for (int d = 0; d < digits.length(); d++) for (int row = 0; row < 5; row++) {
+            int bits = GLYPH[digits.charAt(d) - '0'].charAt(row) - '0';
+            for (int c = 0; c < 3; c++) {
+                if ((bits >> (2 - c) & 1) == 0) continue;
+                Vec3 v = at[0].add(at[1].scale((d * 4 + c) * step - width / 2.0D)).add(0.0D, -row * step, 0.0D);
+                p.serverLevel().sendParticles(p, ParticleTypes.END_ROD, true, v.x, v.y, v.z, 2, 0.12D, 0.12D, 0.12D, 0.0D);
+            }
         }
     }
 
