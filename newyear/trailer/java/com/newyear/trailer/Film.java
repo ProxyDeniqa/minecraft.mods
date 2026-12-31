@@ -83,6 +83,7 @@ public final class Film {
         if (!ON || mc.player == null || mc.level == null || shot < 0 || shot >= NAMES.length) return;
         camera(mc.player);
         mc.level.setRainLevel(rain());
+        SnowState.winter = true;
         SnowState.blizzard = NAMES[shot].startsWith("f");
     }
 
@@ -175,6 +176,11 @@ public final class Film {
         server.execute(() -> {
             ServerLevel level = server.overworld();
             level.setDayTime(TIME[now]);
+            List<Entity> extras = new ArrayList<>();
+            level.getAllEntities().forEach(e -> {
+                if (e instanceof net.minecraft.world.entity.Mob) extras.add(e);
+            });
+            extras.forEach(Entity::discard);
             var p = server.getPlayerList().getPlayers().get(0);
             if (now == 0) {
                 p.setGameMode(GameType.CREATIVE);
@@ -243,7 +249,7 @@ public final class Film {
             }
             case 4 -> {
                 actor(mc, 6, -4, 5, -90, ModItems.SNOW_MAIDEN.get(), ModItems.BLUE_SCARF.get(), ModItems.MITTENS.get()).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.STAFF.get()));
-                for (int i = 0; i < 5; i++) add(mc, EntityType.ZOMBIE.create(mc.level), sx + 4.5D + i % 3 * 1.3D, floor(), sz + 3.0D + i * 1.0D, 90.0F);
+                for (int i = 0; i < 5; i++) add(mc, EntityType.ZOMBIE.create(mc.level), sx + 3.0D + i % 3 * 1.3D, floor(), sz + 3.0D + i * 1.0D, 90.0F);
             }
             case 5, 6 -> {
                 DedMoroz m = ModEntities.MOROZ.get().create(mc.level);
@@ -277,14 +283,14 @@ public final class Film {
                     columns.sort((a, b) -> Double.compare(wave(a), wave(b)));
                 }
                 // волна снега расходится от камеры
-                double front = (k - 0.7D) / 2.2D * 200.0D;
+                double front = (k - 0.35D) / 2.0D * 175.0D;
                 int to = lastSnow;
                 while (to < columns.size() && wave(columns.get(to)) < front) to++;
                 List<int[]> part = new ArrayList<>(columns.subList(lastSnow, to));
                 lastSnow = to;
                 MinecraftServer server = mc.getSingleplayerServer();
                 server.execute(() -> part.forEach(c -> {
-                    int n = 1 + Math.floorMod(c[0] * 31 + c[1] * 17, 3);
+                    int n = 2 + Math.floorMod(c[0] * 31 + c[1] * 17, 3);
                     for (int i = 0; i < n; i++) Winter.column(server.overworld(), c[0], c[1], true);
                 }));
             }
@@ -314,7 +320,7 @@ public final class Film {
                 double cast = 0.75D;
                 for (int i = 1; i < CAST.size(); i++) {
                     LivingEntity z = (LivingEntity) CAST.get(i);
-                    double base = 4.5D + (i - 1) % 3 * 1.3D, x;
+                    double base = 3.0D + (i - 1) % 3 * 1.3D, x;
                     if (!live) x = base;
                     else if (k < cast) x = base - k * 2.2D;
                     else x = base - cast * 2.2D + 3.2D * ease((k - cast) / 0.45D);
@@ -336,7 +342,7 @@ public final class Film {
             }
             case 5 -> {
                 DedMoroz m = (DedMoroz) CAST.get(0);
-                m.setPos(sx - 14.0D + (live ? k * 2.6D : 0.0D), floor(), sz + 6.0D);
+                m.setPos(sx - 14.0D + (live ? k * 3.0D : 0.0D), floor(), sz + 6.0D);
                 face(m, -90.0F);
                 m.walkAnimation.setSpeed(0.75F);
             }
@@ -353,7 +359,7 @@ public final class Film {
                     int[] c = {0xFF4040, 0xFFD23C, 0x45D86A, 0x4AA3FF, 0xE85CFF, 0xFFFFFF, 0xFF8A2B};
                     var shapes = new FireworkExplosion.Shape[]{FireworkExplosion.Shape.LARGE_BALL, FireworkExplosion.Shape.LARGE_BALL, FireworkExplosion.Shape.STAR, FireworkExplosion.Shape.BURST};
                     int a = c[R.nextInt(c.length)], b = c[R.nextInt(c.length)];
-                    mc.level.createFireworks(sx - 18.0D + R.nextDouble() * 38.0D, g + 17.0D + R.nextDouble() * 13.0D, sz - 24.0D - R.nextDouble() * 10.0D, 0, 0, 0,
+                    mc.level.createFireworks(sx - 18.0D + R.nextDouble() * 38.0D, g + 12.0D + R.nextDouble() * 11.0D, sz - 25.0D - R.nextDouble() * 10.0D, 0, 0, 0,
                             List.of(new FireworkExplosion(shapes[R.nextInt(4)], IntList.of(a, b), IntList.of(b), true, n % 3 == 0)));
                 }
                 for (Entity e : CAST) if (n % 14 == e.getId() % 5 + 6) ((LivingEntity) e).swing(InteractionHand.MAIN_HAND);
@@ -385,7 +391,7 @@ public final class Film {
             }
             case 1 -> {
                 double x = sledX(k), swing = ease(u);
-                eye = new Vec3(sx + x + 5.5D - 1.5D * swing, f + 1.5D, sz + 11.5D);
+                eye = new Vec3(sx + x + 4.0D - 1.4D * swing, f + 1.25D, sz + 10.3D);
                 look = new Vec3(sx + x + 0.4D, f + 1.0D, sz + 7.0D);
             }
             case 2 -> {
@@ -397,11 +403,11 @@ public final class Film {
                 look = new Vec3(sx, f + 2.0D, sz - 5);
             }
             case 4 -> {
-                eye = new Vec3(sx - 6.6D + 1.4D * u, f + 2.5D - 0.4D * u, sz + 9.4D);
-                look = new Vec3(sx + 1.8D, f + 1.0D, sz + 4.6D);
+                eye = new Vec3(sx - 6.3D + 1.2D * u, f + 2.1D - 0.3D * u, sz + 7.9D);
+                look = new Vec3(sx + 0.6D, f + 1.0D, sz + 4.8D);
             }
             case 5 -> {
-                eye = new Vec3(sx - 3.0D - 0.8D * u, f + 0.9D, sz + 7.0D);
+                eye = new Vec3(sx - 6.0D - 0.6D * u, f + 0.9D, sz + 7.0D);
                 look = new Vec3(sx - 14.0D, f + 1.6D, sz + 6.0D);
             }
             case 6 -> {
@@ -410,8 +416,8 @@ public final class Film {
             }
             default -> {
                 double e = ease(u);
-                eye = new Vec3(sx - 1.0D, f + 2.0D + 1.6D * e, sz + 9.0D + 8.0D * e);
-                look = new Vec3(sx, f + 4.2D + 5.6D * e, sz - 6.0D);
+                eye = new Vec3(sx - 1.0D, f + 2.0D + 1.6D * e, sz + 8.6D + 4.0D * e);
+                look = new Vec3(sx, f + 4.4D + 2.6D * e, sz - 6.0D);
             }
         }
         Vec3 d = look.subtract(eye);
