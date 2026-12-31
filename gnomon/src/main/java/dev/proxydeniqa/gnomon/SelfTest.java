@@ -2,6 +2,7 @@ package dev.proxydeniqa.gnomon;
 
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
+import dev.proxydeniqa.gnomon.boss.BossEntity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -15,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.scores.ScoreHolder;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -25,7 +27,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 final class SelfTest {
     private static final int FLOORS = 12;
-    private static final int FLOOR_TIMEOUT = 3000;
+    private static final int FLOOR_TIMEOUT = 5000;
     private static final String NAME = "Tester";
     private static final ResourceKey<Level> TOWER = ResourceKey.create(Registries.DIMENSION, Gnomon.id("tower"));
     /** Checkpoint lamps of floor 2: x, height above the floor, z. */
@@ -36,6 +38,9 @@ final class SelfTest {
     private int floor;
     private int floorTicks;
     private boolean finished;
+    private BossEntity guardian;
+    private int move;
+    private int moveTicks;
 
     @SubscribeEvent
     public void onTick(ServerTickEvent.Post event) {
@@ -113,6 +118,10 @@ final class SelfTest {
 
     private void help(MinecraftServer server) {
         double y = 16 + 48 * floor;
+        if (score(server, "#s" + floor, "gn.v") == 3) {
+            duel(server, y);
+            return;
+        }
         switch (floor) {
             case 1 -> { if (floorTicks % 40 == 0) run(server, "kill @e[tag=gn.mob1]"); }
             case 2 -> {
@@ -132,6 +141,35 @@ final class SelfTest {
                 if (floorTicks == 300) for (String a : attacks()) run(server, "execute as @e[tag=gn.boss" + floor + "] at @s run function gnomon:f" + floor + "/" + a);
                 if (floorTicks == 900) run(server, "kill @e[tag=gn.boss" + floor + "]");
             }
+        }
+    }
+
+    /** Makes the guardian of the floor use every move it has, then defeats it. */
+    private void duel(MinecraftServer server, double y) {
+        ServerLevel tower = server.getLevel(TOWER);
+        var found = tower == null ? List.<BossEntity>of() : tower.getEntitiesOfClass(BossEntity.class, new AABB(-30, y - 4, -30, 30, y + 44, 30), BossEntity::isAlive);
+        int t = score(server, "#t" + floor, "gn.v");
+        if (t < 40) return;
+        if (found.isEmpty()) {
+            if (guardian != null && score(server, "#g" + floor, "gn.v") == 0) problems.add(guardian.kind.id + " vanished before it was defeated");
+            guardian = null;
+            return;
+        }
+        BossEntity boss = found.getFirst();
+        if (guardian == null || guardian.kind != boss.kind) {
+            guardian = boss;
+            move = 0;
+            moveTicks = -70;
+            System.out.println("SELFTEST INFO guardian " + boss.kind.id + " health=" + boss.getMaxHealth());
+        }
+        move(server, 0.5, y, 6.5);
+        moveTicks++;
+        int count = boss.kind.attacks().size();
+        if (moveTicks == 0 && move < count) boss.begin(move);
+        if (moveTicks == 75) {
+            moveTicks = -1;
+            if (++move == count && boss.phase() == 1) boss.setHealth(boss.getMaxHealth() * 0.4F);
+            if (move > count + 1) run(server, "kill @e[tag=gn.guard" + floor + "]");
         }
     }
 

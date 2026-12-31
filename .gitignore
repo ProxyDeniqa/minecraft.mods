@@ -7,3 +7,5 @@ run-test/
 /*/bin/
 .vscode/
 __pycache__/
+run-client/
+*.log

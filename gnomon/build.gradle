@@ -19,6 +19,12 @@ neoForge {
             systemProperty 'gnomon.selftest', 'true'
         }
     }
+    runs.create('clientTest') {
+        client()
+        gameDirectory = file('run-client')
+        programArguments.addAll('--quickPlaySingleplayer', 'world', '--width', '854', '--height', '480')
+        systemProperty 'gnomon.clienttest', 'true'
+    }
     mods { gnomon { sourceSet sourceSets.main } }
 }
 

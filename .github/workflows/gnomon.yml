@@ -11,7 +11,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: gnomon
@@ -37,3 +37,13 @@ jobs:
           printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\nmax-tick-time=-1\n' > run-test/server.properties
           timeout 900 ./gradlew runSelfTest --console=plain 2>&1 | tee test.log
           python3 ../.github/report.py "Self-test" test.log --selftest
+      - name: Draw every boss in a real client
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 > /dev/null
+          mkdir -p run-client/saves && cp -r run-test/world run-client/saves/world && rm -f run-client/saves/world/session.lock
+          printf 'renderDistance:4\nsimulationDistance:5\nmaxFps:30\ngraphicsMode:0\nonboardAccessibility:false\npauseOnLostFocus:false\nskipMultiplayerWarning:true\n' > run-client/options.txt
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 900 xvfb-run -a -s '-screen 0 1024x768x24' ./gradlew runClientTest --console=plain 2>&1 | tee client.log
+          python3 ../.github/report.py "Client test" client.log --selftest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: gnomon/run-client/screenshots, if-no-files-found: ignore }

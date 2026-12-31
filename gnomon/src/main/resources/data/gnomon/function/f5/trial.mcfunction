@@ -15,7 +15,7 @@ execute as @e[type=phantom,tag=gn.moth] at @s run function gnomon:f5/move
 execute store result bossbar gnomon:f5 value run scoreboard players get #hp5 gn.v
 particle minecraft:flame 0.5 258.9 0.5 0.05 0.1 0.05 0.005 1
 execute if score #hp5 gn.v matches ..0 run return run function gnomon:f5/end
-execute if score #t5 gn.v matches 1800.. run return run function gnomon:f5/win
+execute if score #t5 gn.v matches 1800.. run return run function gnomon:f5/guardian
 scoreboard players set #left gn.v 1800
 scoreboard players operation #left gn.v -= #t5 gn.v
 scoreboard players operation #left gn.v /= #c20 gn.v

@@ -13,6 +13,7 @@ public final class Gnomon {
     public static final Logger LOG = LogUtils.getLogger();
 
     public Gnomon(IEventBus modBus) {
+        ModEntities.register(modBus);
         if (Boolean.getBoolean("gnomon.selftest")) {
             NeoForge.EVENT_BUS.register(new SelfTest());
         }

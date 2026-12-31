@@ -1,5 +1,5 @@
 scoreboard players add #w3 gn.v 1
-execute if score #w3 gn.v matches 8.. run return run function gnomon:f3/win
+execute if score #w3 gn.v matches 8.. run return run function gnomon:f3/guardian
 kill @e[tag=gn.dial]
 execute store result score #h gn.v run random value 0..11
 scoreboard players operation #h2 gn.v = #h gn.v
