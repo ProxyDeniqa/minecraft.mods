@@ -40,7 +40,7 @@ public final class SelfTestClient {
     private static void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || mc.getSingleplayerServer() == null) return;
-        if (++ticks < 100) return;
+        if (shot >= SHOTS.length || ++ticks < 100) return;
         if (ticks == 100) mc.setScreen(null);
         mc.options.hideGui = true;
         if (shot == 3 && wait == 15) mc.setScreen(new InventoryScreen(mc.player));
