@@ -6,3 +6,5 @@ run-client/
 *.log
 .idea/
 *.iml
+run-trailer/
+run-trailer-client/

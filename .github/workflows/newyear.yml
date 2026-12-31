@@ -1,7 +1,7 @@
 name: newyear
 on:
   push:
-    paths: ['newyear/**', '.github/workflows/newyear.yml']
+    paths: ['newyear/src/**', 'newyear/build.gradle', '.github/workflows/newyear.yml']
   workflow_dispatch:
 permissions:
   contents: write   # чтобы положить готовый .jar и снимки в newyear/dist этой же ветки

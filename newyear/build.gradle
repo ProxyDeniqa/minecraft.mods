@@ -27,6 +27,20 @@ neoForge {
             systemProperty 'newyear.clienttest', 'true'
         }
     }
+    if (project.hasProperty('trailer')) runs {
+        trailerPrep {
+            server()
+            programArgument '--nogui'
+            gameDirectory = file('run-trailer')
+            systemProperty 'newyear.trailerprep', 'true'
+        }
+        trailer {
+            client()
+            gameDirectory = file('run-trailer-client')
+            programArguments.addAll '--quickPlaySingleplayer', 'world', '--width', '1920', '--height', '1080'
+            systemProperty 'newyear.trailer', 'true'
+        }
+    }
     mods {
         newyear { sourceSet(sourceSets.main) }
     }
@@ -36,3 +50,6 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 // самотест нужен только при сборке, в готовый мод он не попадает
 tasks.named('jar') { exclude 'com/newyear/SelfTest*' }
+
+// режиссёрский режим для съёмки трейлера, только с флагом -Ptrailer
+if (project.hasProperty('trailer')) sourceSets.main.java.srcDir 'trailer/java'
