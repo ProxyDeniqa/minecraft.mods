@@ -178,15 +178,15 @@ public final class Midnight {
         if (p.serverLevel().dimensionType().hasCeiling()) return;
         Vec3[] at = SKY.computeIfAbsent(p.getUUID(), k -> {
             Vec3 ahead = Vec3.directionFromRotation(0.0F, p.getYRot());
-            return new Vec3[]{p.position().add(ahead.scale(26.0D)).add(0.0D, 20.0D, 0.0D), new Vec3(-ahead.z, 0.0D, ahead.x)};
+            return new Vec3[]{p.position().add(ahead.scale(30.0D)).add(0.0D, 34.0D, 0.0D), new Vec3(-ahead.z, 0.0D, ahead.x)};
         });
-        double step = 1.3D, width = (digits.length() * 4 - 1) * step;
+        double step = 2.4D, width = (digits.length() * 4 - 1) * step;
         for (int d = 0; d < digits.length(); d++) for (int row = 0; row < 5; row++) {
             int bits = GLYPH[digits.charAt(d) - '0'].charAt(row) - '0';
             for (int c = 0; c < 3; c++) {
                 if ((bits >> (2 - c) & 1) == 0) continue;
                 Vec3 v = at[0].add(at[1].scale((d * 4 + c) * step - width / 2.0D)).add(0.0D, -row * step, 0.0D);
-                p.serverLevel().sendParticles(p, ParticleTypes.END_ROD, true, v.x, v.y, v.z, 2, 0.12D, 0.12D, 0.12D, 0.0D);
+                p.serverLevel().sendParticles(p, ParticleTypes.END_ROD, true, v.x, v.y, v.z, 7, 0.45D, 0.45D, 0.1D, 0.0D);
             }
         }
     }

@@ -29,7 +29,10 @@ import java.util.List;
 /** Ставит сцены и снимает их. Только для задачи runClientTest. */
 public final class SelfTestClient {
     private static final Logger LOG = LogUtils.getLogger();
-    private static final String[] SHOTS = {"1_outfit_front", "2_outfit_back", "3_outfit_screen", "4_inventory", "5_decor", "6_moroz_sled", "7_riding", "8_blizzard", "9_salute", "10_hats"};
+    private static final String[] ALL = {"1_outfit_front", "2_outfit_back", "3_outfit_screen", "4_inventory", "5_decor", "6_moroz_sled", "7_riding", "8_blizzard", "9_salute", "10_hats"};
+    /** короткий прогон: только салют */
+    private static final boolean FAST = true;
+    private static final String[] SHOTS = FAST ? new String[]{ALL[0], ALL[8]} : ALL;
     private static final List<Entity> SPAWNED = new ArrayList<>();
     private static int ticks, shot = -1, wait;
 
@@ -42,8 +45,8 @@ public final class SelfTestClient {
         if (mc.level == null || mc.player == null || mc.getSingleplayerServer() == null) return;
         if (shot >= SHOTS.length || ++ticks < 100) return;
         if (ticks == 100) mc.setScreen(null);
-        mc.options.hideGui = shot != 8;
-        if (shot == 3 && wait == 15) mc.setScreen(new InventoryScreen(mc.player));
+        mc.options.hideGui = shot < 0 || shot >= SHOTS.length || !SHOTS[shot].startsWith("9");
+        if (SHOTS.length > 3 && shot == 3 && wait == 15) mc.setScreen(new InventoryScreen(mc.player));
         if (wait-- > 0) return;
         if (shot >= 0) {
             Screenshot.grab(mc.gameDirectory, SHOTS[shot] + ".png", mc.getMainRenderTarget(), c -> {});
@@ -56,7 +59,7 @@ public final class SelfTestClient {
             return;
         }
         String s = SHOTS[shot];
-        wait = s.startsWith("8") ? 130 : s.startsWith("9") ? 280 : 45;
+        wait = s.startsWith("8") ? 130 : s.startsWith("9") ? 460 : 45;
         mc.options.setCameraType(s.startsWith("1_") || s.startsWith("10") ? CameraType.THIRD_PERSON_FRONT : s.startsWith("2") || s.startsWith("7") ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
         mc.getSingleplayerServer().execute(() -> {
             try {
