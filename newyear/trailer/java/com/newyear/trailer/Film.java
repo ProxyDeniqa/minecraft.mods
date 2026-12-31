@@ -56,7 +56,7 @@ public final class Film {
     private static final Logger LOG = LogUtils.getLogger();
     private static final boolean ON = Boolean.getBoolean("newyear.trailer");
     private static final String[] NAMES = {"a_snow", "b_sled", "c_outfits", "d_ui", "e_fight", "f_blizzard", "g_moroz", "h_night"};
-    private static final int[] FRAMES = {120, 78, 78, 60, 84, 60, 84, 150};
+    private static final int[] FRAMES = {99, 66, 72, 54, 69, 51, 66, 114};
     private static final int[] TIME = {3500, 4500, 5500, 5500, 9000, 6000, 12700, 18000};
     private static final AtomicLong CLOCK = new AtomicLong();
     private static final List<Entity> CAST = new ArrayList<>();
@@ -115,7 +115,7 @@ public final class Film {
                 return;
             }
             if (settle > 0) {
-                if (--settle % 20 == 0) LOG.info("TRAILER {} settle {} sections={}", NAMES[shot], settle, mc.levelRenderer.hasRenderedAllSections());
+                if (--settle % 40 == 0 && settle > 0) LOG.info("TRAILER {} settle {} sections={}", NAMES[shot], settle, mc.levelRenderer.hasRenderedAllSections());
                 if (settle == 0 && !mc.levelRenderer.hasRenderedAllSections() && ++warm < 900) settle = 1;
                 if (settle == 0) open(mc);
                 Thread.sleep(8);
@@ -139,6 +139,7 @@ public final class Film {
             Thread.sleep(4);
         } catch (Exception e) {
             LOG.error("TRAILER failed", e);
+            Util.timeSource = System::nanoTime;
             mc.stop();
             shot = NAMES.length;
         }
@@ -150,7 +151,7 @@ public final class Film {
         var target = mc.getMainRenderTarget();
         Files.createDirectories(Path.of("clips"));
         ffmpeg = new ProcessBuilder("ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", target.width + "x" + target.height, "-r", "30", "-i", "-",
-                "-vf", "format=yuv420p", "-c:v", "libx265", "-preset", "medium", "-crf", "21", "-x265-params", "log-level=error", "clips/" + NAMES[shot] + ".mp4").inheritIO().start();
+                "-vf", "format=yuv420p", "-c:v", "libx265", "-preset", "medium", "-crf", "21", "-x265-params", "log-level=error", "clips/" + NAMES[shot] + ".mp4").redirectOutput(ProcessBuilder.Redirect.INHERIT).redirectError(ProcessBuilder.Redirect.INHERIT).start();
         pipe = ffmpeg.getOutputStream();
     }
 
@@ -168,7 +169,7 @@ public final class Film {
             mc.stop();
             return;
         }
-        settle = shot == 0 ? 240 : 110;
+        settle = shot == 0 ? 200 : 80;
         mc.options.hideGui = true;
         int now = shot;
         server.execute(() -> {

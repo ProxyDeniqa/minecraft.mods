@@ -29,7 +29,7 @@ jobs:
           mkdir -p run-trailer-client/saves && cp -r run-trailer/world run-trailer-client/saves/world && rm -f run-trailer-client/saves/world/session.lock
           cp run-trailer/trailer.txt run-trailer-client/
           printf 'onboardAccessibility:false\ntutorialStep:none\npauseOnLostFocus:false\nskipMultiplayerWarning:true\nrenderDistance:9\nsimulationDistance:6\nmaxFps:260\nenableVsync:false\nnarrator:0\nguiScale:4\nlang:ru_ru\ngraphicsMode:1\nfov:0.0\nbobView:false\n' > run-trailer-client/options.txt
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 2400 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew -Ptrailer runTrailer --console=plain 2>&1 | tee film.log
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 900 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew -Ptrailer runTrailer --console=plain 2>&1 | tee film.log
           grep -q "TRAILER DONE" film.log
       - name: Keep the clips
         if: always()
