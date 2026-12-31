@@ -81,7 +81,11 @@ public final class SelfTest {
             boss.setTarget(dummy);
             for (MiniCreeper m : level.getEntitiesOfClass(MiniCreeper.class, area)) m.setTarget(dummy);
             for (GuardCreeper g : level.getEntitiesOfClass(GuardCreeper.class, area)) g.setTarget(dummy);
-            if (tick % 120 == 0) dummy.teleportTo(boss.getX() + 4 + (tick / 120 % 3) * 5, boss.getY(), boss.getZ());
+            if (tick % 120 == 0) {
+                // манекен ходит по кругу у центра, чтобы бой не ушёл за загруженные чанки
+                double r = 4.0D + (tick / 120 % 3) * 5.0D, angle = tick / 120.0D;
+                dummy.teleportTo(Math.cos(angle) * r, dummy.getY(), Math.sin(angle) * r);
+            }
         }
         dealt += dummy.getMaxHealth() - dummy.getHealth();
         dummy.setHealth(dummy.getMaxHealth());
@@ -101,6 +105,7 @@ public final class SelfTest {
             boss.hurt(level.damageSources().generic(), 500.0F);
             check("one hit is capped", before - boss.getHealth() <= boss.getMaxHealth() * 0.1F + 1.0F);
         }
+        if (tick == 2600) check("boss stays in the arena " + boss.position(), area.contains(boss.position()));
         if (tick == 2600) boss.setHealth(boss.getMaxHealth() * 0.3F);
         if (tick == 2800) {
             check("throws a sword at 35%", sword && boss.getSwords() == 1);
