@@ -207,7 +207,7 @@ public final class Winter extends SavedData {
 
     private void moroz(ServerLevel level) {
         long day = level.getDayTime() / 24000L, time = level.getDayTime() % 24000L;
-        if (!this.on || !Config.MOROZ.get() || day == this.morozDay || time < 13000L || time > 21000L || level.random.nextInt(4) != 0) return;
+        if (!this.on || Midnight.showRunning() || !Config.MOROZ.get() || day == this.morozDay || time < 13000L || time > 21000L || level.random.nextInt(4) != 0) return;
         List<ServerPlayer> players = level.players().stream().filter(p -> !p.isSpectator() && level.canSeeSky(p.blockPosition())).toList();
         if (players.isEmpty()) return;
         ServerPlayer p = players.get(level.random.nextInt(players.size()));

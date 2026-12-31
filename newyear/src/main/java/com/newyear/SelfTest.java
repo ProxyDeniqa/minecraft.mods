@@ -318,10 +318,12 @@ public final class SelfTest {
 
     private static void moroz(ServerLevel level) {
         player.getInventory().clearContent();
+        level.setBlockAndUpdate(new BlockPos(4, y, 4), Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 4));
         check("ded moroz arrives", DedMoroz.arrive(level, player, 4.5D, 4.5D));
         var found = level.getEntitiesOfClass(DedMoroz.class, player.getBoundingBox().inflate(20.0D));
         check("one ded moroz", found.size() == 1);
         DedMoroz m = found.get(0);
+        check("not inside the player " + m.distanceTo(player), m.distanceTo(player) > 2.5F);
         m.interact(player, InteractionHand.MAIN_HAND);
         m.interact(player, InteractionHand.MAIN_HAND);
         check("one gift per player " + gifts(), gifts() == 1);

@@ -62,8 +62,13 @@ public class DedMoroz extends PathfinderMob {
         double y = Math.abs(at.getY() - to.getY()) > 12.0D ? to.getY() : at.getY();
         DedMoroz m = ModEntities.MOROZ.get().create(level);
         if (m == null || !level.getFluidState(at.below()).isEmpty()) return false;
-        m.moveTo(x, y + 0.1D, z, to.getYRot() + 180.0F, 0.0F);
-        if (!level.noCollision(m)) m.moveTo(to.getX(), to.getY(), to.getZ(), to.getYRot(), 0.0F);
+        m.moveTo(x, y + 1.0D, z, to.getYRot() + 180.0F, 0.0F);
+        // место занято: искать свободное вокруг игрока, но не вплотную к нему
+        for (int i = 0; i < 24 && !level.noCollision(m); i++) {
+            double a = i * Math.PI / 4.0D, r = 3.0D + i / 8;
+            m.moveTo(to.getX() + Math.cos(a) * r, to.getY() + 1.0D, to.getZ() + Math.sin(a) * r, to.getYRot() + 180.0F, 0.0F);
+        }
+        if (!level.noCollision(m)) return false;
         m.restrictTo(m.blockPosition(), 12);
         level.addFreshEntity(m);
         m.puff();
