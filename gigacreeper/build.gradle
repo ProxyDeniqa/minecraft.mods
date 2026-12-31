@@ -20,6 +20,12 @@ neoForge {
             gameDirectory = file('run-test')
             systemProperty 'gigacreeper.selftest', 'true'
         }
+        clientTest {
+            client()
+            gameDirectory = file('run-client')
+            programArguments.addAll '--quickPlaySingleplayer', 'world', '--width', '1280', '--height', '720'
+            systemProperty 'gigacreeper.clienttest', 'true'
+        }
     }
     mods {
         gigacreeper { sourceSet(sourceSets.main) }

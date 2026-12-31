@@ -36,3 +36,13 @@ jobs:
           printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\nmax-tick-time=-1\nspawn-monsters=true\ndifficulty=normal\n' > run-test/server.properties
           timeout 900 ./gradlew runSelfTest --console=plain 2>&1 | tee test.log
           python3 tools/report.py "Self-test" test.log "SELFTEST|/ERROR\]|/FATAL\]|Exception|Caused by|Couldn't|error:|went wrong" "SELFTEST DONE problems=0"
+      - name: Client test (render)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 >/dev/null
+          mkdir -p run-client/saves && cp -r run-test/world run-client/saves/world && rm -f run-client/saves/world/session.lock
+          printf 'onboardAccessibility:false\ntutorialStep:none\npauseOnLostFocus:false\nskipMultiplayerWarning:true\nrenderDistance:6\nmaxFps:30\nnarrator:0\n' > run-client/options.txt
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 800 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientTest --console=plain 2>&1 | tee client.log
+          python3 tools/report.py "Client test" client.log "CLIENTTEST|/FATAL\]|gigacreeper.*(missing|Missing|Unable)|Exception|Caused by|crash|error:|went wrong" "CLIENTTEST DONE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: gigacreeper-screenshots, path: gigacreeper/run-client/screenshots/*.png, if-no-files-found: ignore }

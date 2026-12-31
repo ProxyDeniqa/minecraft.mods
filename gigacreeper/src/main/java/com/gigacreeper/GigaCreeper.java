@@ -25,6 +25,7 @@ public class GigaCreeper {
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         if (FMLEnvironment.dist == Dist.CLIENT) ClientSetup.init(modBus);
         if (Boolean.getBoolean("gigacreeper.selftest")) SelfTest.register();
+        if (Boolean.getBoolean("gigacreeper.clienttest")) SelfTestClient.register();
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {
