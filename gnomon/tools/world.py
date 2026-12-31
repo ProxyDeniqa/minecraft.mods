@@ -188,7 +188,7 @@ def write(v,n):
         if pr: c['Properties']=T.Compound({k:T.String(x) for k,x in pr.items()})
         pal.append(c)
     bl=[T.Compound(pos=T.List[T.Int]([T.Int(int(q)) for q in i]),state=T.Int(mp[int(v.a[tuple(i)])])) for i in idx if int(v.a[tuple(i)]) in mp]
-    f=nbtlib.File(dict(DataVersion=T.Int(3955),size=T.List[T.Int]([T.Int(W),T.Int(H),T.Int(W)]),palette=T.List[T.Compound](pal),blocks=T.List[T.Compound](bl),entities=T.List[T.Compound]([])),gzipped=True)
+    f=nbtlib.File({'':T.Compound(dict(DataVersion=T.Int(3955),size=T.List[T.Int]([T.Int(W),T.Int(H),T.Int(W)]),palette=T.List[T.Compound](pal),blocks=T.List[T.Compound](bl),entities=T.List[T.Compound]([])))},gzipped=True)
     import os; os.makedirs(OUT,exist_ok=True); f.save(OUT+n+'.nbt'); return len(bl)
 def check(vs):
     B={b['name']:b for b in json.load(open('/home/claude/ref/node_modules/minecraft-data/minecraft-data/data/pc/1.21.1/blocks.json'))}

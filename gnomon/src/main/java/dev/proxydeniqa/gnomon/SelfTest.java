@@ -163,6 +163,14 @@ final class SelfTest {
         for (int k = 0; k < FLOORS; k++) {
             if (tower.getBlockState(new BlockPos(0, 16 + 48 * k - 2, 10)).isAir()) problems.add("floor " + k + " was not built");
         }
+        // the walls, the glass of the lobby and the vault of every trial floor
+        for (int k = 1; k <= 10; k++) {
+            int y = 16 + 48 * k;
+            if (tower.getBlockState(new BlockPos(27, y + 5, 0)).isAir()) problems.add("floor " + k + " has no wall");
+            if (tower.getBlockState(new BlockPos(1, y + 2, 17)).isAir()) problems.add("floor " + k + " has no lobby glass");
+            if (tower.getBlockState(new BlockPos(0, y + 39, 0)).isAir()) problems.add("floor " + k + " has no ceiling");
+            if (!tower.getBlockState(new BlockPos(0, y, 23)).isAir()) problems.add("arrival point of floor " + k + " is blocked");
+        }
         int entities = 0;
         for (var ignored : tower.getAllEntities()) entities++;
         System.out.println("SELFTEST INFO tower entities=" + entities);

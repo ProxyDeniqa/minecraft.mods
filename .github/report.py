@@ -4,7 +4,7 @@ import re, sys
 title, path = sys.argv[1], sys.argv[2]
 lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
 selftest = "--selftest" in sys.argv
-pattern = r"SELFTEST|/ERROR\]|/FATAL\]|Exception|Caused by|Couldn't|Failed to|failed" if selftest else r"error:|warning: \[removal|FAILURE|went wrong|Could not|symbol:|location:|Caused by|\^$"
+pattern = r"SELFTEST|/ERROR\]|/FATAL\]|Exception:|Caused by|Couldn't|Failed to" if selftest else r"error:|warning: \[removal|FAILURE|went wrong|Could not|symbol:|location:|Caused by|\^$"
 keep = set()
 for i, line in enumerate(lines):
     if re.search(pattern, line):

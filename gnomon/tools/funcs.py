@@ -74,18 +74,18 @@ for k in range(12):
         if k in fs: 
             zz=20 if n=='start' else 21
             L+=[f'execute positioned {x}.5 {y} {zz}.5 run summon interaction ~ ~ ~ {{width:1.8f,height:2.2f,response:1b,Tags:["gn.btn","gn.b_{n}","gn.perm","gn.perm{k}"]}}',f'execute positioned {x}.5 {y+1.2} {zz}.5 run summon '+disp(m,['gn.perm',f'gn.perm{k}','gn.spin'],1.1,'teleport_duration:2'),
-              f"execute positioned {x}.5 {y+2.4} {zz}.5 run summon text_display ~ ~ ~ {{billboard:\"vertical\",Tags:[\"gn.perm\",\"gn.perm{k}\"],text:'{tr('btn.'+n,ru,en,color='gold')}',background:1073741824}}"]
-    L.append(f"execute positioned 0.5 {y+5.2} {'19.5' if k else '14.5'} run summon text_display ~ ~ ~ {{billboard:\"vertical\",Tags:[\"gn.perm\",\"gn.perm{k}\"],text:'{fl(k,color='yellow',bold=True)}',transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2f,2f,2f]}},background:0}}")
+              f"execute positioned {x}.5 {y+2.4} {zz}.5 run summon text_display ~ ~ ~ {{alignment:\"center\",billboard:\"vertical\",Tags:[\"gn.perm\",\"gn.perm{k}\"],text:'{tr('btn.'+n,ru,en,color='gold')}',background:1073741824}}"]
+    L.append(f"execute positioned 0.5 {y+5.2} {'19.5' if k else '14.5'} run summon text_display ~ ~ ~ {{alignment:\"center\",billboard:\"vertical\",Tags:[\"gn.perm\",\"gn.perm{k}\"],text:'{fl(k,color='yellow',bold=True)}',transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2f,2f,2f]}},background:0}}")
     if k<11:
         for i in range(8):
             a=i*2.4;r=6+2*i;L.append(f'execute positioned {r*math.sin(a):.1f} {y+27+i%4*2} {-r*math.cos(a)*.8:.1f} run summon '+disp('star',['gn.perm',f'gn.perm{k}','gn.spin'],2+i%3,'teleport_duration:2'))
     fn(f'build/f{k}',*L)
 npc=lambda k,x,z:[f'execute positioned {x} {B(k)} {z} run summon interaction ~ ~ ~ {{width:1.2f,height:2.2f,response:1b,Tags:["gn.btn","gn.b_npc","gn.perm","gn.perm{k}"]}}',f'execute positioned {x} {B(k)} {z} run summon '+disp('keeper',['gn.perm',f'gn.perm{k}'],.9,light=False,y=1.35),
-  f"execute positioned {x} {B(k)+2.7} {z} run summon text_display ~ ~ ~ {{billboard:\"vertical\",Tags:[\"gn.perm\",\"gn.perm{k}\"],text:'{tr('npc','Фитиль, смотритель','Wick, the keeper',color='gold')}'}}"]
+  f"execute positioned {x} {B(k)+2.7} {z} run summon text_display ~ ~ ~ {{alignment:\"center\",billboard:\"vertical\",Tags:[\"gn.perm\",\"gn.perm{k}\"],text:'{tr('npc','Фитиль, смотритель','Wick, the keeper',color='gold')}'}}"]
 F['build/f0']+=npc(0,0.5,16.5)
 def pedestal(n,x,m,ru,en):
     z=-15.5;y=B(11)+1
-    return [f'execute positioned {x} {y} {z} run summon interaction ~ ~ ~ {{width:1.6f,height:2.4f,response:1b,Tags:["gn.btn","gn.b_{n}","gn.perm","gn.perm11"]}}',f'execute positioned {x} {y+1.2} {z} run summon '+disp(m,['gn.perm','gn.perm11','gn.spin'],1.2,'teleport_duration:2'),f"execute positioned {x} {y+2.7} {z} run summon text_display ~ ~ ~ {{billboard:\"vertical\",Tags:[\"gn.perm\",\"gn.perm11\"],text:'{tr('btn.'+n,ru,en,color='aqua')}'}}"]
+    return [f'execute positioned {x} {y} {z} run summon interaction ~ ~ ~ {{width:1.6f,height:2.4f,response:1b,Tags:["gn.btn","gn.b_{n}","gn.perm","gn.perm11"]}}',f'execute positioned {x} {y+1.2} {z} run summon '+disp(m,['gn.perm','gn.perm11','gn.spin'],1.2,'teleport_duration:2'),f"execute positioned {x} {y+2.7} {z} run summon text_display ~ ~ ~ {{alignment:\"center\",billboard:\"vertical\",Tags:[\"gn.perm\",\"gn.perm11\"],text:'{tr('btn.'+n,ru,en,color='aqua')}'}}"]
 F['build/f11']+=npc(11,4.5,18.5)+pedestal('heir',-1.5,'sun_true','Стать наследником Солнца','Become heir of the Sun')+pedestal('free',2.5,'star','Погасить ложные звёзды','Put out the false stars')
 fn('build/finish','scoreboard players set #b gn.v 100','scoreboard players set #ld gn.v 0','execute as @a[scores={gn.wait=1}] at @s run function gnomon:player/enter')
 fn('admin/rebuild',*[f'execute if score #s{k} gn.v matches 1.. run function gnomon:f{k}/end' for k in range(1,11)],'scoreboard players set #ld gn.v 0','function gnomon:build/begin')
@@ -309,7 +309,7 @@ license="MIT"
 
 [[mods]]
 modId="gnomon"
-version="1.0.0"
+version="1.0.1"
 displayName="Gnomon: Tower of False Stars"
 logoFile="gnomon_logo.png"
 description=\'\'\'
