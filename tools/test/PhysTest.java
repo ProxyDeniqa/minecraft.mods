@@ -1,0 +1,11 @@
+import com.proxydeniqa.mechforge.*;import com.proxydeniqa.mechforge.client.*;import com.proxydeniqa.mechforge.client.fx.*;import java.util.*;
+/** Физика деталей и тросов: ложатся, не проваливаются, не взрываются, собираются обратно ровно. */
+public class PhysTest{static void ok(boolean b,String s){if(!b)throw new AssertionError(s);}
+ public static void main(String[] a){Random r=new Random(5);Chips.Solid hills=(x,y,z)->y<Math.floor(1.5+1.5*Math.sin(Math.floor(x)*.4)+1.2*Math.cos(Math.floor(z)*.5))||y<-1;int rested=0,all=0,worst=0;long nano=0;int ticks=0;
+  for(int run=0;run<60;run++){int parts=0;for(int s=0;s<Build.SLOTS;s++)parts|=r.nextInt(Build.options(s))<<s*4;Build b=Build.of(parts,r.nextInt(1<<24),0,0,0);Bodies w=new Bodies();MechPose p=new MechPose();p.spread=run%2;
+   for(int part=0;part<MechGeometry.PARTS;part++){List<float[]> f=new ArrayList<>();MechGeometry.part(b,p,part,(xyz,uv,nx,ny,nz,sh,gl,pt)->{float[] z=new float[12];for(int i=0;i<4;i++){z[i*3]=xyz[i*3]*Build.PIXEL;z[i*3+1]=xyz[i*3+1]*Build.PIXEL+4;z[i*3+2]=xyz[i*3+2]*Build.PIXEL;}f.add(z);});if(!f.isEmpty())w.add(part,f,1);}
+   w.burst(new double[]{0,8,0},.9);int still=0;for(int t=0;t<400;t++){long n=System.nanoTime();w.tick(hills);nano+=System.nanoTime()-n;ticks++;for(Bodies.Body c:w.all){ok(Double.isFinite(c.at[0]+c.at[1]+c.at[2]+c.turn[0]),"NaN "+run);ok(c.at[1]>-2,"провалился "+run+" "+c.part+" y="+c.at[1]);ok(c.speed()<4,"разгон "+c.speed());}if(w.all.stream().allMatch(c->c.rests)&&still==0)still=t;}
+   for(Bodies.Body c:w.all){all++;if(c.rests)rested++;}worst=Math.max(worst,still==0?400:still);
+   for(int t=0;t<=50;t++){w.assemble(t/50f);w.tick(hills);}for(Bodies.Body c:w.all)for(int i=0;i<3;i++){ok(Math.abs(c.at[i]-c.home[i])<1e-6,"не на месте");ok(Math.abs(c.turn[i])<1e-6,"криво");}}
+  System.out.printf("physics ok: rested %d of %d, slowest %d ticks, %.3f ms per tick%n",rested,all,worst,nano/1e6/ticks);
+  Cable c=new Cable(24,new double[]{0,8,0},new double[]{0,8,1},20);for(int t=0;t<200;t++)c.tick(new double[]{Math.sin(t*.2),8,0},t<100?new double[]{0,6,14}:null,hills);double l=0;for(int i=1;i<24;i++){double s=0;for(int k=0;k<3;k++)s+=Math.pow(c.at[i][k]-c.at[i-1][k],2);l+=Math.sqrt(s);}ok(l<21.5&&Double.isFinite(l),"трос растянулся "+l);System.out.printf("cable ok: %.1f of 20%n",l);}}

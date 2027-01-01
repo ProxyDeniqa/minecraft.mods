@@ -1,0 +1,45 @@
+20 /gamerule doDaylightCycle false
+20 /gamerule doMobSpawning false
+21 /time set 5000
+22 /gamemode creative
+23 hud 0
+30 /deepwell go 1
+400 dev build 00000020
+640 dev e 0
+645 dev use minecraft:coal
+646 dev tank coal
+650 dev e 0
+651 dev use deepwell:amber
+652 dev tank amber
+655 dev e 0
+656 dev use deepwell:ringing_copper
+660 dev tank copper_start
+680 dev spawn deepwell:listener 26 -4 90
+700 dev beast wait
+830 dev tank copper_end
+831 dev beast before
+832 dev e 0
+833 dev use deepwell:ringing_copper
+900 dev beast ring
+990 dev beast ring2
+1000 /kill @e[type=deepwell:listener]
+1005 dev e 0
+1006 dev park 76 110.1 31 200
+1010 dev tank post_start
+1100 shot e0
+1210 dev tank post_end
+1215 dev click 80 116 28
+1220 /setblock 90 110 40 deepwell:felt
+1221 /setblock 90 111 40 deepwell:amber_buds
+1225 dev click 90 111 40
+1226 dev click 90 111 40
+1228 /gamerule randomTickSpeed 3000
+1290 dev see 90 111 40
+1292 /gamerule randomTickSpeed 3
+1300 /setblock 80 116 28 air
+1302 /deepwell posts
+1310 dev see 80 116 28
+40 /gamemode creative
+45 /execute in deepwell:layer_1 run tp @s 80.5 111 46.5 180 5
+402 dev stat
+1318 quit

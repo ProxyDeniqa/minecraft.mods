@@ -1,0 +1,49 @@
+40 /gamerule doDaylightCycle false
+40 /gamerule doMobSpawning false
+41 /kill @e[type=slime]
+41 /time set 6000
+42 /gamemode creative
+44 /gamerule sendCommandFeedback false
+45 /tp @s 100 -58 100
+50 dev shaft 24 95
+60 hud 0
+121 /tp @s 98 -57 98 180 0
+130 dev build 01000000
+250 /fill 95 -58 92 101 -55 97 air replace mechforge:hangar
+260 /tp @s 100 -57 81 -4 -14
+262 dev spawn deepwell:gnawer 4 7 120
+263 dev spawn deepwell:gnawer -3 8 250
+340 /deepwell air 1 24 95
+385 shot v1
+400 /deepwell air 0
+401 /time set 18000
+402 /item replace entity @s weapon.mainhand with lantern
+440 /deepwell air 1 24 95
+490 shot v2
+500 /deepwell air 0
+501 /time set 6000
+502 /item replace entity @s weapon.mainhand with air
+503 /kill @e[type=deepwell:gnawer]
+505 /setblock 97 -58 88 verdant_froglight
+506 /setblock 105 -58 93 pearlescent_froglight
+507 /setblock 94 -58 90 verdant_froglight
+640 /deepwell air 2 24 95
+641 dev spawn deepwell:listener 2 6 60
+665 shot v3
+680 veil 0.7
+705 shot v4
+710 /deepwell air 0
+711 /gamemode survival
+712 /effect give @s resistance 60 1
+720 /tp @e[type=deepwell:listener] ~2 ~ ~5
+722 /execute at @s run playsound block.anvil.land player @a ~ ~ ~ 1
+735 /execute at @s run playsound block.anvil.land player @a ~ ~ ~ 1
+750 /execute at @s run playsound block.anvil.land player @a ~ ~ ~ 1
+790 /execute as @s run damage @e[type=deepwell:listener,limit=1] 9 player_attack by @s
+792 shot v5
+800 /data get entity @s Health
+801 /gamerule sendCommandFeedback true
+802 /data get entity @s Health
+803 /deepwell mind
+815 shot v6
+820 quit

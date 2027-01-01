@@ -1,0 +1,99 @@
+package com.proxydeniqa.deepwell;
+import com.proxydeniqa.mechforge.*;
+import com.proxydeniqa.deepwell.land.Edge;
+import com.proxydeniqa.deepwell.land.Toll;
+import java.nio.file.*;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.*;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.*;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.common.NeoForge;
+@Mod(value = "deepwell", dist = net.neoforged.api.distmarker.Dist.CLIENT)
+public class DevScene {
+    int t = -60; boolean made;  Mech mech; String shot;
+    public DevScene() { NeoForge.EVENT_BUS.addListener(this::tick); NeoForge.EVENT_BUS.addListener(this::frame); }
+    static void log(String s) { try { Files.writeString(Path.of("scene.txt"), s + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND); } catch (Exception x) { throw new RuntimeException(x); }; }
+    void frame(RenderFrameEvent.Post e) { if (shot != null) { String n = shot; shot = null; try (var i = Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget())) { Files.createDirectories(Path.of("shots")); i.writeToFile(Path.of("shots/" + n + ".png")); } catch (Exception x) { x.printStackTrace(); } } }
+    void tick(ClientTickEvent.Post e) {
+        Minecraft m = Minecraft.getInstance();
+        if (m.level == null) {
+            if (m.screen instanceof TitleScreen && !made) { made = true;
+                m.createWorldOpenFlows().createFreshLevel("scene" + System.currentTimeMillis() % 100000, new LevelSettings("scene", GameType.CREATIVE, false, Difficulty.NORMAL, true, new GameRules(), WorldDataConfiguration.DEFAULT), new WorldOptions(1, false, false),
+                    r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), m.screen); }
+            return; }
+        t++;
+        var sv = m.getSingleplayerServer();
+        int now = t;
+        if (sv != null && t >= 0) sv.execute(() -> { try { server(now, sv.getPlayerList().getPlayers().get(0)); } catch (Throwable x) { x.printStackTrace(); } });
+        client(m);
+    }
+    // Крюк в бездне. Кладётся в папку deepwell, запускать копию deepwell. Робот висит в горле слоя 1, потом в расщелине уходит в слой 2 и по стене поднимается обратно.
+    static Object call(Class<?> c, Object on, String name, Object... a) throws Exception { for (var f : c.getDeclaredMethods()) if (f.getName().equals(name) && f.getParameterCount() == a.length) { f.setAccessible(true); return f.invoke(on, a); } throw new NoSuchMethodException(name); }
+    static String r(double v) { return String.format(java.util.Locale.ROOT, "%.2f", v); }
+    /** true: горло и провал в слой 2, false: сразу подъём из слоя 2. */
+    static final boolean DOWN = Boolean.getBoolean("abyss.down") || new java.io.File("down").exists();
+    volatile int phase = 0; volatile int since; boolean caught; int hookAt, tries; double top, fast; float fuel0;
+    void server(int t, ServerPlayer p) throws Exception {
+        ServerLevel w = p.serverLevel();
+        if (t == 0) { p.server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, p.server); p.teleportTo(w, 0.5, -60, 0.5, 0, 0); }
+        if (t == 10) { BlockPos h = new BlockPos(0, -60, 6); w.setBlock(h, MechForgeMod.HANGAR.get().defaultBlockState(), 3);
+            call(Garage.class, null, "assemble", p, h, new Build(0, 1, 6, 0, 5, 0, 0, 0, 0xF2F4F8, 0xC05A20, 0xFFE94A, 1), ""); mech = (Mech) call(Garage.class, null, "mech", w, p.getUUID());
+            var f = Mech.class.getDeclaredField("ASSEMBLING"); f.setAccessible(true); mech.getEntityData().set((net.minecraft.network.syncher.EntityDataAccessor<Integer>) f.get(null), 0); }
+        if (t == 12) { mech.moveTo(mech.getX(), mech.getY(), mech.getZ(), 0, 0); mech.setYBodyRot(0); }
+        if (t == 14) { p.teleportTo(w, mech.getX(), mech.getY(), mech.getZ() + 4, 180, 0); call(Mech.class, mech, "mobInteract", p, net.minecraft.world.InteractionHand.MAIN_HAND); }
+        if (t == 110) { p.setGameMode(GameType.SURVIVAL); p.setInvulnerable(true); if (!DOWN) { phase = 3; ServerLevel two = p.server.getLevel(DeepwellMod.LAYER_2); for (int i = -24; i <= 24; i += 3) { StringBuilder q = new StringBuilder(); int x = (int) (-539 - i * Math.sin(-0.9)), z = (int) (405 + i * Math.cos(-0.9)); two.getChunk(new BlockPos(x, 0, z)); boolean was = false; for (int y = 400; y < 512; y++) { boolean solid = !two.getBlockState(new BlockPos(x, y, z)).isAir(); if (solid != was) q.append(solid ? " камень с " : " воздух с ").append(y); was = solid; } log("разрез " + i + " зазор " + r(Toll.gap(x, z)) + q); }
+            send(p, DeepwellMod.LAYER_2, -539.24, 446, 405.44); return; } double[] at = {0, 0}; for (int i = 0; i < 200 && Edge.gap(at[0], at[1]) < -14; i++) { at[0] -= Edge.SIN; at[1] += Edge.COS; } log("до стены " + r(Edge.gap(at[0], at[1]))); send(p, DeepwellMod.LAYER_1, at[0], 480, at[1]); phase = 1; }
+        if (p.getVehicle() instanceof Mech q) mech = q; else if (t > 100 && t % 20 == 0) log("пешком t" + t);
+        if (t > 110 && t % 10 == 0 && t > since + 60) log("p" + phase + " t" + t + " " + w.dimension().location().getPath() + " mode " + mech.hook().mode() + " x " + r(mech.getX()) + " y " + r(mech.getY()) + " z " + r(mech.getZ()) + " fuel " + r(mech.energy()) + " ground " + mech.onGround());
+        if (mech != null && held > 0 && mech.hook().mode() == Hook.NONE) { var fb = Hook.class.getDeclaredField("block"); fb.setAccessible(true); BlockPos b = (BlockPos) fb.get(mech.hook()); log("ОТЦЕПИЛСЯ был " + held + " t" + t + " y " + r(mech.getY()) + " блок " + (b == null ? "-" : mech.level().getBlockState(b) + " далеко " + r(Math.sqrt(b.distToCenterSqr(mech.position())))) + " заморожен " + call(Mech.class, mech, "frozen") + " сломан " + mech.isBroken() + " пилот " + (mech.getControllingPassenger() != null)); }
+        held = mech == null ? 0 : mech.hook().mode();
+        if (ask) { ask = false; clear(w); }
+        if (next == 2 && phase == 1) { phase = 2; send(p, DeepwellMod.LAYER_1, Edge.DOWN_X, 92, Edge.DOWN_Z); }
+        if (phase == 2 && w.dimension() == DeepwellMod.LAYER_2) { log("УШЁЛ В СЛОЙ 2: mode " + mech.hook().mode() + " верхом " + p.isPassenger() + " прочность " + mech.getHealth()); phase = 3; double x = mech.getX(), z = mech.getZ(); log("зазор слоя 2 " + r(Toll.gap(x, z))); for (int i = 0; i < 400 && Math.abs(Toll.gap(x, z) + 12) > 1; i++) { double gx = Toll.gap(x + 1, z) - Toll.gap(x - 1, z), gz = Toll.gap(x, z + 1) - Toll.gap(x, z - 1), n = Math.max(1e-3, Math.hypot(gx, gz)), k = Toll.gap(x, z) > -12 ? -1 : 1; x += k * gx / n; z += k * gz / n; } log("ставлю " + r(x) + " " + r(z) + " зазор " + r(Toll.gap(x, z))); send(p, DeepwellMod.LAYER_2, x, 462, z); }
+        if (phase == 3 && w.dimension() == DeepwellMod.LAYER_1) { log("ПОДНЯЛСЯ В СЛОЙ 1: mode " + mech.hook().mode() + " верхом " + p.isPassenger() + " y " + r(mech.getY())); phase = 4; }
+    }
+    int held; volatile boolean ask; volatile int next; BlockPos pad;
+    void send(ServerPlayer p, net.minecraft.resources.ResourceKey<Level> to, double x, double y, double z) {
+        ServerLevel w = p.server.getLevel(to); pad = BlockPos.containing(x, y - 1, z); w.getChunk(pad); for (BlockPos q : BlockPos.betweenClosed(pad.offset(-2, 0, -2), pad.offset(2, 0, 2))) w.setBlock(q, Blocks.GLASS.defaultBlockState(), 3);
+        if (w == mech.level()) { mech.teleportTo(x, y, z); } else { mech.changeDimension(new net.minecraft.world.level.portal.DimensionTransition(w, new Vec3(x, y, z), Vec3.ZERO, 0, 0, net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING)); }
+        since = t; }
+    void clear(ServerLevel w) { for (BlockPos q : BlockPos.betweenClosed(pad.offset(-2, 0, -2), pad.offset(2, 0, 2))) if (w.getBlockState(q).is(Blocks.GLASS)) w.setBlock(q, Blocks.AIR.defaultBlockState(), 3); }
+    /** Стена выше робота: ищем взглядом. */
+    boolean aim(Minecraft m, Mech q) { Vec3 eye = m.player.getEyePosition(); double best = 0, high = 0; float by = 0, bp = 0;
+        for (int yaw = 0; yaw < 360; yaw += 10) for (int pitch = -70; pitch <= 0; pitch += 5) { Vec3 d = Vec3.directionFromRotation(pitch, yaw); var hit = m.level.clip(new ClipContext(eye, eye.add(d.scale(34)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, q)); double far = hit.getLocation().distanceTo(eye);
+            if (hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && far > 9 && (best == 0 || (phase == 3 ? hit.getLocation().y > high : Math.abs(far - 20) < Math.abs(best - 20)))) { best = far; high = hit.getLocation().y; by = yaw; bp = pitch; } }
+        if (best == 0) return false; m.player.setYRot(by); m.player.setXRot(bp); return true; }
+    int done, last; boolean pressed; double bottom = 1e9;
+    void client(Minecraft m) {
+        if (t == 2) { m.options.fov().set(70); m.options.pauseOnLostFocus = false; m.options.renderDistance().set(8); }
+        if (t == 105) { m.setScreen(null); m.options.setCameraType(CameraType.THIRD_PERSON_BACK); }
+        var up = m.options.keyJump; var go = m.options.keyUp; var low = m.options.keySprint;
+        if (phase == 4 && done == 0) { done = t; up.setDown(false); shot = "abyss_up"; }
+        if (t > (DOWN ? 1500 : 700) || done > 0 && t > done + 40) { log("конец t" + t); m.stop(); return; }
+        if (t == 125 && m.player.getVehicle() == null) { log("не сел"); m.stop(); }
+        if (phase == 0 || !(m.player.getVehicle() instanceof Mech q)) return;
+        if (phase != last) { last = phase; caught = false; hookAt = 0; tries = 0; up.setDown(false); go.setDown(false); low.setDown(false); }
+        if (t < since + (phase == 3 ? 25 : 60)) return;
+        if (hookAt == 0 && (t - since) % 15 == 0) { if (aim(m, q)) { hookAt = t + 3; } else if (++tries > 20) { log("нет стены, фаза " + phase); m.stop(); } return; }
+        if (hookAt == 0) return;
+        int k = t - hookAt; if (k == 0) KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(86)); // взгляд уже дошёл до сервера
+        if (k == 20 && q.hook().mode() == Hook.NONE) { log("промах, снова"); hookAt = 0; return; }
+        if (k == 20) { log("ВИСИТ фаза " + phase); caught = true; ask = true; top = q.getY(); }
+        if (!caught) return;
+        double v = Math.sqrt(q.getDeltaMovement().horizontalDistanceSqr()), all = q.getDeltaMovement().length(); if (phase == 1) fast = Math.max(fast, all);
+        if (phase == 1) { up.setDown(k > 22 && k < 40); go.setDown(k > 50 && k < 200 && (k / 26) % 2 == 0); if (k == 90) shot = "abyss_swing"; if (k == 220) { log("качели в тумане: самая большая скорость " + r(fast) + " mode " + q.hook().mode()); next = 2; } }
+        if (phase == 2) { low.setDown(true); go.setDown(k % 60 < 30); m.options.keySprint.setDown(true); if (k == 40) shot = "abyss_low"; if (k > 260) { log("не ушёл вниз, отпускает"); KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(86)); hookAt = t + 100000; } }
+        if (phase == 3) { up.setDown(true); go.setDown(k > 90); if (k == 40) shot = "abyss_reel"; if (k == 89) log("лебёдка дотянула до y " + r(q.getY())); if (k > 90 && k < 200) { if (k == 91) KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(86)); } if (k >= 200) { up.setDown(false); KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(86)); hookAt = 0; caught = false; } }
+    }
+}

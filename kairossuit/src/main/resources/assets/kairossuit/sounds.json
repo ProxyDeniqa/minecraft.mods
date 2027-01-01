@@ -1,0 +1,231 @@
+{
+  "assemble": {
+    "subtitle": "subtitles.kairossuit.assemble",
+    "sounds": [
+      {
+        "name": "kairossuit:assemble",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "lock": {
+    "subtitle": "subtitles.kairossuit.lock",
+    "sounds": [
+      {
+        "name": "kairossuit:lock",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "dissolve": {
+    "subtitle": "subtitles.kairossuit.dissolve",
+    "sounds": [
+      {
+        "name": "kairossuit:dissolve",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "pulse": {
+    "subtitle": "subtitles.kairossuit.pulse",
+    "sounds": [
+      {
+        "name": "kairossuit:pulse",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "charge": {
+    "subtitle": "subtitles.kairossuit.charge",
+    "sounds": [
+      {
+        "name": "kairossuit:charge",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "ignite": {
+    "subtitle": "subtitles.kairossuit.ignite",
+    "sounds": [
+      {
+        "name": "kairossuit:ignite",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "beam": {
+    "subtitle": "subtitles.kairossuit.beam",
+    "sounds": [
+      {
+        "name": "kairossuit:beam",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "shield_on": {
+    "subtitle": "subtitles.kairossuit.shield_on",
+    "sounds": [
+      {
+        "name": "kairossuit:shield_on",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "shield": {
+    "subtitle": "subtitles.kairossuit.shield",
+    "sounds": [
+      {
+        "name": "kairossuit:shield",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "block": {
+    "subtitle": "subtitles.kairossuit.block",
+    "sounds": [
+      {
+        "name": "kairossuit:block1",
+        "attenuation_distance": 56
+      },
+      {
+        "name": "kairossuit:block2",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "release": {
+    "subtitle": "subtitles.kairossuit.release",
+    "sounds": [
+      {
+        "name": "kairossuit:release",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "swarm_on": {
+    "subtitle": "subtitles.kairossuit.swarm_on",
+    "sounds": [
+      {
+        "name": "kairossuit:swarm_on",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "swarm": {
+    "subtitle": "subtitles.kairossuit.swarm",
+    "sounds": [
+      {
+        "name": "kairossuit:swarm",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "thrust": {
+    "subtitle": "subtitles.kairossuit.thrust",
+    "sounds": [
+      {
+        "name": "kairossuit:thrust",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "launch": {
+    "subtitle": "subtitles.kairossuit.launch",
+    "sounds": [
+      {
+        "name": "kairossuit:launch",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "boost": {
+    "subtitle": "subtitles.kairossuit.boost",
+    "sounds": [
+      {
+        "name": "kairossuit:boost",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "dive": {
+    "subtitle": "subtitles.kairossuit.dive",
+    "sounds": [
+      {
+        "name": "kairossuit:dive",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "slam": {
+    "subtitle": "subtitles.kairossuit.slam",
+    "sounds": [
+      {
+        "name": "kairossuit:slam",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "empty": {
+    "subtitle": "subtitles.kairossuit.empty",
+    "sounds": [
+      {
+        "name": "kairossuit:empty",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "blade_on": {
+    "subtitle": "subtitles.kairossuit.blade_on",
+    "sounds": [
+      {
+        "name": "kairossuit:blade_on",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "slash": {
+    "subtitle": "subtitles.kairossuit.slash",
+    "sounds": [
+      {
+        "name": "kairossuit:slash",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "slash_big": {
+    "subtitle": "subtitles.kairossuit.slash_big",
+    "sounds": [
+      {
+        "name": "kairossuit:slash_big",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "dash": {
+    "subtitle": "subtitles.kairossuit.dash",
+    "sounds": [
+      {
+        "name": "kairossuit:dash",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "nova_charge": {
+    "subtitle": "subtitles.kairossuit.nova_charge",
+    "sounds": [
+      {
+        "name": "kairossuit:nova_charge",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "nova": {
+    "subtitle": "subtitles.kairossuit.nova",
+    "sounds": [
+      {
+        "name": "kairossuit:nova",
+        "attenuation_distance": 256
+      }
+    ]
+  }
+}

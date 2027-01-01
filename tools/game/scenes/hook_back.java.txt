@@ -1,0 +1,131 @@
+package com.proxydeniqa.mechforge;
+import java.nio.file.*;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.*;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.*;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.common.NeoForge;
+@Mod(value = "mechforge", dist = net.neoforged.api.distmarker.Dist.CLIENT)
+public class DevScene {
+    int t = -60; boolean made; int wait; Mech mech; String shot;
+    public DevScene() { NeoForge.EVENT_BUS.addListener(this::tick); NeoForge.EVENT_BUS.addListener(this::frame); }
+    static void log(String s) { System.out.println("[scene] " + s); }
+    void frame(RenderFrameEvent.Post e) { if (shot != null) { String n = shot; shot = null; try (var i = Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget())) { Files.createDirectories(Path.of("shots")); i.writeToFile(Path.of("shots/" + n + ".png")); } catch (Exception x) { x.printStackTrace(); } } }
+    void tick(ClientTickEvent.Post e) {
+        Minecraft m = Minecraft.getInstance();
+        if (m.level == null) {
+            if (m.screen instanceof TitleScreen && !made) { made = true;
+                m.createWorldOpenFlows().createFreshLevel("scene" + System.currentTimeMillis() % 100000, new LevelSettings("scene", GameType.CREATIVE, false, Difficulty.NORMAL, true, new GameRules(), WorldDataConfiguration.DEFAULT), new WorldOptions(1, false, false),
+                    r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), m.screen); }
+            return; }
+        if (wait > 0) { wait--; return; } // пилот садится
+        t++;
+        for (int at : new int[] {66, 606, 736, 866, 996, 1093}) if (t == at + 1) wait = 85;
+        var sv = m.getSingleplayerServer();
+        int now = t;
+        if (sv != null && t >= 0) sv.execute(() -> { try { server(now, sv.getPlayerList().getPlayers().get(0)); } catch (Throwable x) { x.printStackTrace(); } });
+        client(m);
+    }
+    static final int B = -60;
+    static Build of(int torso, int arms, int back, int left) { return new Build(0, torso, arms, 0, back, 0, 0, 0, 0xF2F4F8, 0xC05A20, 0xFFE94A, left); }
+    java.util.List<Integer> eyes = new java.util.ArrayList<>();
+    void stand(ServerLevel w, double x, double y, double z, float yaw, float pitch) { var a = EntityType.ARMOR_STAND.create(w); a.setNoGravity(true); a.setInvisible(true); a.moveTo(x, y - 1.7775, z, yaw, pitch); a.setYHeadRot(yaw); w.addFreshEntity(a); eyes.add(a.getId()); }
+    void eye(Minecraft m, int i) { m.setCameraEntity(i < 0 ? m.player : m.level.getEntity(eyes.get(i))); }
+    @SuppressWarnings("unchecked") static void ready(Mech q) { try { var f = Mech.class.getDeclaredField("ASSEMBLING"); f.setAccessible(true); q.getEntityData().set((net.minecraft.network.syncher.EntityDataAccessor<Integer>) f.get(null), 0); } catch (Exception x) { throw new RuntimeException(x); } }
+    java.util.List<Mech> row = new java.util.ArrayList<>();
+    void put(ServerLevel w, Build b, double x, double z) { Mech q = MechForgeMod.MECH.get().create(w); q.moveTo(x, B, z, 0, 0); q.assemble(b, ""); ready(q); w.addFreshEntity(q); row.add(q); }
+    void box(ServerLevel w, int x0, int y0, int z0, int x1, int y1, int z1) { for (BlockPos q : BlockPos.betweenClosed(x0, y0, z0, x1, y1, z1)) w.setBlock(q, Blocks.STONE.defaultBlockState(), 2); }
+    /** Свой робот у точки, пилот сразу внутри. */
+    void take(ServerPlayer p, Build b, double x, double y, double z) { ServerLevel w = p.serverLevel(); if (mech != null) { p.stopRiding(); mech.discard(); } BlockPos h = BlockPos.containing(x, y, z).north(6); p.teleportTo(w, x, y, z - 4, 0, 0);
+        var was = w.getBlockState(h); w.setBlock(h, MechForgeMod.HANGAR.get().defaultBlockState(), 3); Garage.assemble(p, h, b, ""); w.setBlock(h, was, 3); mech = Garage.mech(w, p.getUUID()); mech.moveTo(x, y, z, 0, 0); ready(mech); }
+    void board(ServerPlayer p) { p.teleportTo(p.serverLevel(), mech.getX(), mech.getY(), mech.getZ() + 4, 180, 0); mech.mobInteract(p, net.minecraft.world.InteractionHand.MAIN_HAND); }
+    net.minecraft.world.entity.LivingEntity foe; double y0; float hp;
+    <T extends net.minecraft.world.entity.Mob> void foe(ServerLevel w, EntityType<T> type, double dz, boolean ai) { if (foe != null) foe.discard(); T f = type.create(w); f.moveTo(mech.getX(), mech.getY(), mech.getZ() + dz, 180, 0); f.setNoAi(!ai); w.addFreshEntity(f); foe = f; hp = f.getHealth(); }
+    static final int[] BACKS = {4, 2, 1};
+    void server(int t, ServerPlayer p) throws Exception {
+        ServerLevel w = p.serverLevel();
+        if (t == 0) { w.setDayTime(3000); w.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, p.server); w.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, p.server);
+            p.teleportTo(w, 0.5, B, -30, 0, 0); box(w, -3, B + 26, 60, 3, B + 27, 66); box(w, -6, B, 130, 6, B + 19, 140); }
+        if (t == 5) { stand(w, 1.5, B + 4, -8.5, 10, 9); stand(w, -1, B + 3, 9.5, 172, 5); }
+        if (t == 10) { int[] b = {4, 2, 1, 3}; for (int i = 0; i < 4; i++) put(w, of(1, i % 2 == 0 ? 6 : 2, b[i], 1), 7.2 - i * 4.8, 0.5); }
+        if (t == 60) { row.forEach(net.minecraft.world.entity.Entity::discard); take(p, of(1, 6, 5, 1), 0.5, B, 40.5); }
+        if (t == 66) board(p);
+        if (t > 95 && t < 330 && t % 10 == 0) log("t" + t + " mode " + mech.hook().mode() + " y+" + r(mech.getY() - B) + " z " + r(mech.getZ()) + " v " + r(Math.sqrt(sq(mech.getX() - lx, mech.getY() - ly, mech.getZ() - lz)) / 10) + " fuel " + r(mech.energy()));
+        if (t % 10 == 0 && mech != null) { lx = mech.getX(); ly = mech.getY(); lz = mech.getZ(); }
+        if (t == 337) { foe(w, EntityType.ZOMBIE, 16, true); }
+        if (t == 345 || t == 352 || t == 360 || t == 370) log("zombie far " + r(foe.distanceTo(mech)) + " hp " + foe.getHealth() + "/" + hp + " mode " + mech.hook().mode());
+        if (t == 385) { foe(w, EntityType.RAVAGER, 20, false); lz = mech.getZ(); }
+        if (t >= 392 && t <= 440 && t % 8 == 0) log("ravager far " + r(foe.distanceTo(mech)) + " hp " + foe.getHealth() + "/" + hp + " mode " + mech.hook().mode() + " z " + r(mech.getZ()));
+        if (t == 450) { foe.discard(); }
+        if (t > 455 && t < 560 && t % 10 == 0) log("cliff t" + t + " mode " + mech.hook().mode() + " y+" + r(mech.getY() - B) + " z " + r(mech.getZ()) + " ground " + mech.onGround());
+        if (t == 565) { mech.order(p, MechNetwork.CHEST); }
+        if (t == 568) { log("chest " + p.containerMenu.getClass().getSimpleName()); if (p.containerMenu instanceof net.minecraft.world.inventory.ChestMenu c) c.getContainer().setItem(3, new ItemStack(Items.DIAMOND, 5)); }
+        if (t == 575) p.closeContainer(); if (t == 580) { p.stopRiding(); p.teleportTo(w, 0.5, B, -66, 0, 0); }
+        for (int i = 0; i < 3; i++) { int k = t - 600 - i * 130;
+            if (k == 0) take(p, of(1, 2, BACKS[i], 1), 0.5, B, -60.5);
+            if (k == 6) board(p);
+            if (k == 40) y0 = mech.getY();
+            if (k == 80) { log(BACKS[i] + " climb " + r((mech.getY() - y0) / 2) + " b/s fly " + mech.isFlying() + " fuel " + r(mech.energy())); }
+            if (k == 100) { fx = mech.getX(); fz = mech.getZ(); }
+            if (k == 120) log(BACKS[i] + " ahead " + r(Math.sqrt(sq(mech.getX() - fx, 0, mech.getZ() - fz))) + " b/s y+" + r(mech.getY() - B)); }
+        if (t == 990) take(p, of(1, 6, 3, 1), 0.5, B, -60.5);
+        if (t == 996) board(p);
+        if (t == 1020) foe(w, EntityType.RAVAGER, 5.5, false);
+        if (t == 1050) { log("tail foe " + hp + " -> " + foe.getHealth()); foe.discard(); hurt(2, 0.4F); y0 = mech.limbPart(2); }
+        if (t == 1085) log("tail weld arm " + r(y0) + " -> " + r(mech.limbPart(2)));
+        if (t == 1087) { take(p, of(1, 6, 5, 1), 0.5, B, -60.5); }
+        if (t == 1093) board(p);
+        if (t == 1105) mech.order(p, MechNetwork.CHEST);
+        if (t == 1108 && p.containerMenu instanceof net.minecraft.world.inventory.ChestMenu c) log("chest kept " + c.getContainer().getItem(3));
+    }
+    void hurt(int limb, float part) throws Exception { var f = Mech.class.getDeclaredField("limbs"); f.setAccessible(true); ((Limbs) f.get(mech)).set(limb, part); var g = Mech.class.getDeclaredMethod("syncLimbs"); g.setAccessible(true); g.invoke(mech); }
+    double lx, ly, lz, fx, fz;
+    static double sq(double a, double b, double c) { return a * a + b * b + c * c; }
+    static String r(double v) { return String.format(java.util.Locale.ROOT, "%.2f", v); }
+    void look(Minecraft m, double x, double y, double z) { Vec3 d = new Vec3(x, y, z).subtract(m.player.getEyePosition()); m.player.setYRot((float) (Math.atan2(d.z, d.x) * 180 / Math.PI) - 90); m.player.setXRot((float) (-Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)) * 180 / Math.PI)); }
+    void tap(int key) { KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(key)); }
+    void client(Minecraft m) {
+        if (t < 2) return;
+        if (t > 1115) { m.stop(); return; }
+        var up = m.options.keyJump; var go = m.options.keyUp;
+        if (t == 2) { m.options.fov().set(60); m.options.pauseOnLostFocus = false; }
+        if (t == 14) { m.options.hideGui = true; m.setScreen(null); eye(m, 0); }
+        if (t == 34) shot = "back"; if (t == 36) eye(m, 1); if (t == 46) shot = "front"; if (t == 50) eye(m, -1);
+        if (t == 95) { m.options.setCameraType(CameraType.THIRD_PERSON_BACK); m.options.hideGui = false; m.setScreen(null); }
+        if (t == 98) look(m, 0.5, B + 26.05, 60.2);
+        if (t == 100) tap(86);
+        if (t == 104) shot = "hook0";
+        if (t == 114) up.setDown(true);
+        if (t == 138) up.setDown(false);
+        if (t == 128) shot = "hook1";
+        if (t > 140 && t < 230) { Mech q = mech(m); boolean f = q != null && q.getDeltaMovement().z > -0.05; go.setDown(f); m.options.keyDown.setDown(!f); m.player.setYRot(0); }
+        if (t == 190) shot = "hook2";
+        if (t >= 230 && t < 300 && !off && mech(m) != null && mech(m).getDeltaMovement().z > 0.35) { off = true; log("release t" + t + " v " + mech(m).getDeltaMovement()); tap(86); go.setDown(false); m.options.keyDown.setDown(false); rel = t; }
+        if (rel > 0 && (t == rel + 5 || t == rel + 15)) { log("after " + (t - rel) + " v " + mech(m).getDeltaMovement()); shot = "free" + (t - rel); }
+        if (t == 300) { go.setDown(false); m.options.keyDown.setDown(false); }
+        if (t == 334) mech(m).setPos(0.5, B, 90.5); if (t == 451) mech(m).setPos(0.5, B, 118.5);
+        if (t == 341) look(m, 0.5, B + 1, 106.5); if (t == 342) tap(86); if (t == 349) shot = "light";
+        if (t == 388) look(m, 0.5, B + 1.2, 110.5); if (t == 390) tap(49); if (t == 402) shot = "heavy";
+        if (t == 452) look(m, 0.5, B + 18.6, 130); if (t == 455) tap(86); if (t == 460) up.setDown(true); if (t == 482) shot = "cliff";
+        if (t > 470 && t < 540) { Mech q = mech(m); if (q != null && t == 496 && !hop) { hop = true; m.player.setYRot(0); tap(86); go.setDown(true); } }
+        if (t == 540) { up.setDown(false); go.setDown(false); } if (t == 548) shot = "top";
+        if (t == 592) m.setScreen(null);
+        for (int i = 0; i < 3; i++) { int k = t - 600 - i * 130;
+            if (k == 32) { m.setScreen(null); up.setDown(true); m.player.setYRot(0); m.player.setXRot(-2); } if (k == 34) up.setDown(false); if (k == 38) up.setDown(true); if (k == 60) shot = "up" + BACKS[i];
+            if (k == 82) { up.setDown(false); go.setDown(true); } if (k == 110) shot = "fly" + BACKS[i]; if (k == 124) go.setDown(false); }
+        if (t == 1025) { m.setScreen(null); m.player.setYRot(0); m.player.setXRot(4); } if (t == 1030) tap(88); if (t == 1041) shot = "tail"; if (t == 1055) tap(88);
+    }
+    boolean off, hop; int rel;
+    Mech mech(Minecraft m) { return m.player.getVehicle() instanceof Mech q ? q : null; }
+}

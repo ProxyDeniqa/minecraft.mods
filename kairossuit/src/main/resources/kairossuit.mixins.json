@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.proxydeniqa.kairos.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["HumanoidModelMixin", "PlayerRendererMixin"],
+  "injectors": {"defaultRequire": 0}
+}
