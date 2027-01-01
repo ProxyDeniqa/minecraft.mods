@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "deepwell:block/tube_slab"
+    },
+    "type=double": {
+      "model": "deepwell:block/tube_planks"
+    },
+    "type=top": {
+      "model": "deepwell:block/tube_slab_top"
+    }
+  }
+}

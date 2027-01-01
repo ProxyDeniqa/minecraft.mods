@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "deepwell:block/windstone_bricks",
+    "side": "deepwell:block/windstone_bricks",
+    "top": "deepwell:block/windstone_bricks"
+  }
+}

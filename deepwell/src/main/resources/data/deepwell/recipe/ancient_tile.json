@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "deepwell:porcelain_crumb"
+  }
+ },
+ "result": {
+  "id": "deepwell:ancient_tile",
+  "count": 4
+ }
+}

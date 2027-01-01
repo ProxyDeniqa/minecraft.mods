@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "deepwell:block/sail_slab"
+    },
+    "type=double": {
+      "model": "deepwell:block/sail_planks"
+    },
+    "type=top": {
+      "model": "deepwell:block/sail_slab_top"
+    }
+  }
+}

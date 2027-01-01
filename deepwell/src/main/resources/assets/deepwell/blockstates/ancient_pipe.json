@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "deepwell:block/ancient_pipe",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y": {
+   "model": "deepwell:block/ancient_pipe"
+  },
+  "axis=z": {
+   "model": "deepwell:block/ancient_pipe",
+   "x": 90
+  }
+ }
+}

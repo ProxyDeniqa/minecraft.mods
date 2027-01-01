@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "deepwell:humstone"
+  }
+ },
+ "result": {
+  "id": "deepwell:humstone_bricks",
+  "count": 4
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "deepwell:block/soot_moss_lit3",
+  "bottom": "deepwell:block/coal_silt",
+  "side": "deepwell:block/soot_moss_side0"
+ }
+}

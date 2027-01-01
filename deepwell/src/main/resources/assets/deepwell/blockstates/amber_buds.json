@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "picked=false": {
+   "model": "deepwell:block/amber_buds"
+  },
+  "picked=true": {
+   "model": "deepwell:block/amber_buds_picked"
+  }
+ }
+}

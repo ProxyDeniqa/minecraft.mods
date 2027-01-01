@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "deepwell:block/bell_log",
+  "end": "deepwell:block/bell_log_top"
+ }
+}

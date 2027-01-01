@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "deepwell:block/windstone0"
+   },
+   {
+    "model": "deepwell:block/windstone1"
+   },
+   {
+    "model": "deepwell:block/windstone2"
+   },
+   {
+    "model": "deepwell:block/windstone3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+package com.proxydeniqa.mechforge;
+import java.nio.file.*;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.*;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.*;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.common.NeoForge;
+@Mod(value = "mechforge", dist = net.neoforged.api.distmarker.Dist.CLIENT)
+public class DevScene {
+    int t = -60; boolean made; Mech mech; String shot; int swing0;
+    public DevScene() { NeoForge.EVENT_BUS.addListener(this::tick); NeoForge.EVENT_BUS.addListener(this::frame); }
+    static void log(String s) { System.out.println("[scene] " + s); }
+    void frame(RenderFrameEvent.Post e) { if (shot != null) { String n = shot; shot = null; try (var i = Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget())) { Files.createDirectories(Path.of("shots")); i.writeToFile(Path.of("shots/" + n + ".png")); } catch (Exception x) { x.printStackTrace(); } } }
+    void tick(ClientTickEvent.Post e) {
+        Minecraft m = Minecraft.getInstance();
+        if (m.level == null) {
+            if (m.screen instanceof TitleScreen && !made) { made = true; m.createWorldOpenFlows().openWorld("oldworld", () -> log("cancel")); }
+            return; }
+        t++;
+        var sv = m.getSingleplayerServer();
+        int now = t;
+        if (sv != null && t >= 0) sv.execute(() -> { try { server(now, sv.getPlayerList().getPlayers().get(0)); } catch (Throwable x) { x.printStackTrace(); } });
+        client(m);
+    }
+    void server(int t, ServerPlayer p) throws Exception {
+        ServerLevel w = p.serverLevel(); Garage g = Garage.of(p.server);
+        if (t == 0) { p.teleportTo(w, 0.5, -60, 6.5, 180, 0); p.getAbilities().flying = false; p.onUpdateAbilities(); log("me " + p.getUUID()); }
+        if (t == 10) { Titan a = MechForgeMod.TITAN.get().create(w); var g1 = new net.minecraft.nbt.CompoundTag(); a.saveWithoutId(g1); log("titan tag " + g1.contains("Version") + g1.contains("Parts")); g1.remove("Version"); g1.putInt("Parts", 2 | 3 << 4 | 4 << 8 | 3 << 12 | 1 << 16 | 3 << 20 | 1 << 28); Titan b = MechForgeMod.TITAN.get().create(w); b.load(g1); log("titan " + b.own() + " " + b.getMaxHealth()); log("code " + BuildCode.read("MECH-6A298-KXE5C")); }
+        if (t == 20 || t == 60 || t == 110) { say(p, g, "t" + t);
+            for (var e : w.getAllEntities()) if (e instanceof Mech q) log("  " + q.getClass().getSimpleName() + " " + q.own() + " hp " + q.getHealth() + "/" + q.getMaxHealth() + " at " + q.position() + " name " + q.getCustomName()); }
+        if (t == 112) { mech = Garage.mech(w, p.getUUID()); if (mech != null) { p.teleportTo(w, mech.getX(), mech.getY(), mech.getZ() - 4.5, 0, 0); log("board " + mech.mobInteract(p, net.minecraft.world.InteractionHand.MAIN_HAND)); } }
+        if (t == 200 && mech != null) { log("riding " + (p.getVehicle() == mech)); mech.order(p, MechNetwork.CHEST); }
+        if (t == 215) log("menu " + p.containerMenu + " slot3 " + p.containerMenu.getSlot(3).getItem() + " slot20 " + p.containerMenu.getSlot(20).getItem());
+        if (t == 235) { p.closeContainer(); p.server.saveEverything(true, true, true); log("saved"); }
+    }
+    void say(ServerPlayer p, Garage g, String n) throws Exception {
+        for (var id : new java.util.UUID[] {p.getUUID(), new java.util.UUID(1, 2)}) { var e = g.entry(id); var s = new StringBuilder(); for (int i = 0; i < 27; i++) if (!e.trunk.getItem(i).isEmpty()) s.append(i + "=" + e.trunk.getItem(i) + " ");
+            log(n + " " + e.name + " " + e.build + " owned " + Long.toBinaryString(e.owned) + " troph " + Long.toBinaryString(e.trophies) + " refund " + java.util.Arrays.toString(e.refund) + " trunk " + s); }
+        var s = new StringBuilder(); for (var i : p.getInventory().items) if (!i.isEmpty()) s.append(i + " "); log(n + " inventory " + s);
+    }
+    java.util.List<Integer> eyes = new java.util.ArrayList<>();
+    void stand(ServerLevel w, double x, double y, double z, float yaw, float pitch) { var a = EntityType.ARMOR_STAND.create(w); a.setNoGravity(true); a.setInvisible(true); a.moveTo(x, y - 1.7775, z, yaw, pitch); a.setYHeadRot(yaw); w.addFreshEntity(a); eyes.add(a.getId()); }
+    void eye(Minecraft m, int i) { m.setCameraEntity(m.level.getEntity(eyes.get(i))); }
+    static int Mth(double v) { return (int) Math.floor(v); }
+    void stone(ServerLevel w) { int n = 0; for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(mech.position()).offset(-4, 0, 2), BlockPos.containing(mech.position()).offset(4, 6, 10))) n += w.getBlockState(q).is(Blocks.STONE) ? 1 : 0; log("stone " + n); }
+    String save() { var tag = new net.minecraft.nbt.CompoundTag(); mech.addAdditionalSaveData(tag); return "Left=" + tag.getInt("Left"); }
+    void view(Minecraft m, float y, float x) { m.player.setYRot(y); m.player.setXRot(x); }
+    void client(Minecraft m) {
+        if (t == 30 || t == 75) { var q = new BlockPos(0, -60, 4); m.gameMode.useItemOn(m.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(q), net.minecraft.core.Direction.SOUTH, q, false)); }
+        if (t == 50) { log("screen " + m.screen); shot = "hangar"; }
+        if (t == 53 || t == 95) m.setScreen(null);
+        if (t == 225) shot = "trunk";
+        if (t == 245) m.stop();
+    }
+    Mech mechOf(Minecraft m) { return (Mech) m.player.getVehicle(); }
+}

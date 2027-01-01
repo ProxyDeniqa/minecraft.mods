@@ -1,0 +1,10 @@
+{
+ "type": "deepwell:layer_1",
+ "generator": {
+  "type": "deepwell:edge",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "deepwell:edge"
+  }
+ }
+}

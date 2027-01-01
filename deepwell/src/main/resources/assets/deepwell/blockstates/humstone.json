@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "deepwell:block/humstone0"
+   },
+   {
+    "model": "deepwell:block/humstone1"
+   },
+   {
+    "model": "deepwell:block/humstone2"
+   },
+   {
+    "model": "deepwell:block/humstone3"
+   }
+  ]
+ }
+}

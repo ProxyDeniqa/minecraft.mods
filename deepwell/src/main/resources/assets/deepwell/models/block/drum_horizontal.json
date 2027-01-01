@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "side": "deepwell:block/drum_side",
+  "end": "deepwell:block/drum_end"
+ }
+}

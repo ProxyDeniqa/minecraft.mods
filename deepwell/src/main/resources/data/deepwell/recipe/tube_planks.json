@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "deepwell:tube_log"
+  }
+ ],
+ "result": {
+  "id": "deepwell:tube_planks",
+  "count": 4
+ }
+}

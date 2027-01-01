@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "deepwell:block/humstone_bricks_slab"
+    },
+    "type=double": {
+      "model": "deepwell:block/humstone_bricks"
+    },
+    "type=top": {
+      "model": "deepwell:block/humstone_bricks_slab_top"
+    }
+  }
+}

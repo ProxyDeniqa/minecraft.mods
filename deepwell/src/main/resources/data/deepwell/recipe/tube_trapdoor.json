@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "group": "wooden_trapdoor",
+ "key": {
+  "#": {
+   "item": "deepwell:tube_planks"
+  }
+ },
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "result": {
+  "count": 2,
+  "id": "deepwell:tube_trapdoor"
+ }
+}

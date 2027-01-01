@@ -1,0 +1,32 @@
+{
+ "variants": {
+  "lit=false": [
+   {
+    "model": "deepwell:block/soot_moss0"
+   },
+   {
+    "model": "deepwell:block/soot_moss1"
+   },
+   {
+    "model": "deepwell:block/soot_moss2"
+   },
+   {
+    "model": "deepwell:block/soot_moss3"
+   }
+  ],
+  "lit=true": [
+   {
+    "model": "deepwell:block/soot_moss_lit0"
+   },
+   {
+    "model": "deepwell:block/soot_moss_lit1"
+   },
+   {
+    "model": "deepwell:block/soot_moss_lit2"
+   },
+   {
+    "model": "deepwell:block/soot_moss_lit3"
+   }
+  ]
+ }
+}

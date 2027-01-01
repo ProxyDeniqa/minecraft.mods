@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "power=0": {
+   "model": "deepwell:block/charge_post0"
+  },
+  "power=1": {
+   "model": "deepwell:block/charge_post1"
+  },
+  "power=2": {
+   "model": "deepwell:block/charge_post2"
+  },
+  "power=3": {
+   "model": "deepwell:block/charge_post3"
+  }
+ }
+}

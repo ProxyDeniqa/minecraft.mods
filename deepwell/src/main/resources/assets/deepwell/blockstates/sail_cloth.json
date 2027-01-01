@@ -1,0 +1,260 @@
+{
+ "variants": {
+  "from=0,hem=false,to=1": [
+   {
+    "model": "deepwell:block/sail0_0_1"
+   },
+   {
+    "model": "deepwell:block/sail1_0_1"
+   },
+   {
+    "model": "deepwell:block/sail2_0_1"
+   }
+  ],
+  "from=0,hem=true,to=1": [
+   {
+    "model": "deepwell:block/sail_hem_0_1"
+   }
+  ],
+  "from=0,hem=false,to=2": [
+   {
+    "model": "deepwell:block/sail0_0_2"
+   },
+   {
+    "model": "deepwell:block/sail1_0_2"
+   },
+   {
+    "model": "deepwell:block/sail2_0_2"
+   }
+  ],
+  "from=0,hem=true,to=2": [
+   {
+    "model": "deepwell:block/sail_hem_0_2"
+   }
+  ],
+  "from=0,hem=false,to=3": [
+   {
+    "model": "deepwell:block/sail0_0_3"
+   },
+   {
+    "model": "deepwell:block/sail1_0_3"
+   },
+   {
+    "model": "deepwell:block/sail2_0_3"
+   }
+  ],
+  "from=0,hem=true,to=3": [
+   {
+    "model": "deepwell:block/sail_hem_0_3"
+   }
+  ],
+  "from=0,hem=false,to=4": [
+   {
+    "model": "deepwell:block/sail0_0_4"
+   },
+   {
+    "model": "deepwell:block/sail1_0_4"
+   },
+   {
+    "model": "deepwell:block/sail2_0_4"
+   }
+  ],
+  "from=0,hem=true,to=4": [
+   {
+    "model": "deepwell:block/sail_hem_0_4"
+   }
+  ],
+  "from=1,hem=false,to=1": [
+   {
+    "model": "deepwell:block/sail0_1_2"
+   },
+   {
+    "model": "deepwell:block/sail1_1_2"
+   },
+   {
+    "model": "deepwell:block/sail2_1_2"
+   }
+  ],
+  "from=1,hem=true,to=1": [
+   {
+    "model": "deepwell:block/sail_hem_1_2"
+   }
+  ],
+  "from=1,hem=false,to=2": [
+   {
+    "model": "deepwell:block/sail0_1_2"
+   },
+   {
+    "model": "deepwell:block/sail1_1_2"
+   },
+   {
+    "model": "deepwell:block/sail2_1_2"
+   }
+  ],
+  "from=1,hem=true,to=2": [
+   {
+    "model": "deepwell:block/sail_hem_1_2"
+   }
+  ],
+  "from=1,hem=false,to=3": [
+   {
+    "model": "deepwell:block/sail0_1_3"
+   },
+   {
+    "model": "deepwell:block/sail1_1_3"
+   },
+   {
+    "model": "deepwell:block/sail2_1_3"
+   }
+  ],
+  "from=1,hem=true,to=3": [
+   {
+    "model": "deepwell:block/sail_hem_1_3"
+   }
+  ],
+  "from=1,hem=false,to=4": [
+   {
+    "model": "deepwell:block/sail0_1_4"
+   },
+   {
+    "model": "deepwell:block/sail1_1_4"
+   },
+   {
+    "model": "deepwell:block/sail2_1_4"
+   }
+  ],
+  "from=1,hem=true,to=4": [
+   {
+    "model": "deepwell:block/sail_hem_1_4"
+   }
+  ],
+  "from=2,hem=false,to=1": [
+   {
+    "model": "deepwell:block/sail0_2_3"
+   },
+   {
+    "model": "deepwell:block/sail1_2_3"
+   },
+   {
+    "model": "deepwell:block/sail2_2_3"
+   }
+  ],
+  "from=2,hem=true,to=1": [
+   {
+    "model": "deepwell:block/sail_hem_2_3"
+   }
+  ],
+  "from=2,hem=false,to=2": [
+   {
+    "model": "deepwell:block/sail0_2_3"
+   },
+   {
+    "model": "deepwell:block/sail1_2_3"
+   },
+   {
+    "model": "deepwell:block/sail2_2_3"
+   }
+  ],
+  "from=2,hem=true,to=2": [
+   {
+    "model": "deepwell:block/sail_hem_2_3"
+   }
+  ],
+  "from=2,hem=false,to=3": [
+   {
+    "model": "deepwell:block/sail0_2_3"
+   },
+   {
+    "model": "deepwell:block/sail1_2_3"
+   },
+   {
+    "model": "deepwell:block/sail2_2_3"
+   }
+  ],
+  "from=2,hem=true,to=3": [
+   {
+    "model": "deepwell:block/sail_hem_2_3"
+   }
+  ],
+  "from=2,hem=false,to=4": [
+   {
+    "model": "deepwell:block/sail0_2_4"
+   },
+   {
+    "model": "deepwell:block/sail1_2_4"
+   },
+   {
+    "model": "deepwell:block/sail2_2_4"
+   }
+  ],
+  "from=2,hem=true,to=4": [
+   {
+    "model": "deepwell:block/sail_hem_2_4"
+   }
+  ],
+  "from=3,hem=false,to=1": [
+   {
+    "model": "deepwell:block/sail0_3_4"
+   },
+   {
+    "model": "deepwell:block/sail1_3_4"
+   },
+   {
+    "model": "deepwell:block/sail2_3_4"
+   }
+  ],
+  "from=3,hem=true,to=1": [
+   {
+    "model": "deepwell:block/sail_hem_3_4"
+   }
+  ],
+  "from=3,hem=false,to=2": [
+   {
+    "model": "deepwell:block/sail0_3_4"
+   },
+   {
+    "model": "deepwell:block/sail1_3_4"
+   },
+   {
+    "model": "deepwell:block/sail2_3_4"
+   }
+  ],
+  "from=3,hem=true,to=2": [
+   {
+    "model": "deepwell:block/sail_hem_3_4"
+   }
+  ],
+  "from=3,hem=false,to=3": [
+   {
+    "model": "deepwell:block/sail0_3_4"
+   },
+   {
+    "model": "deepwell:block/sail1_3_4"
+   },
+   {
+    "model": "deepwell:block/sail2_3_4"
+   }
+  ],
+  "from=3,hem=true,to=3": [
+   {
+    "model": "deepwell:block/sail_hem_3_4"
+   }
+  ],
+  "from=3,hem=false,to=4": [
+   {
+    "model": "deepwell:block/sail0_3_4"
+   },
+   {
+    "model": "deepwell:block/sail1_3_4"
+   },
+   {
+    "model": "deepwell:block/sail2_3_4"
+   }
+  ],
+  "from=3,hem=true,to=4": [
+   {
+    "model": "deepwell:block/sail_hem_3_4"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "key": {
+  "#": {
+   "item": "deepwell:windstone_smooth"
+  }
+ },
+ "result": {
+  "id": "deepwell:ancient_column",
+  "count": 2
+ }
+}

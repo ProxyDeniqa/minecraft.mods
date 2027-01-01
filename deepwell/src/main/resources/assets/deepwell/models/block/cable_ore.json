@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "deepwell:block/cable_ore",
+  "end": "deepwell:block/windstone_top0"
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "deepwell:block/windstone_chipped_slab"
+    },
+    "type=double": {
+      "model": "deepwell:block/windstone_chipped"
+    },
+    "type=top": {
+      "model": "deepwell:block/windstone_chipped_slab_top"
+    }
+  }
+}

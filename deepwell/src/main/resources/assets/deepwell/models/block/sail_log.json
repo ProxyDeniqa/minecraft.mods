@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "deepwell:block/sail_log",
+  "end": "deepwell:block/sail_log_top"
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "paw": {
+  "subtitle": "subtitles.deepwell.paw",
+  "sounds": [
+   {
+    "name": "deepwell:paw1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "deepwell:paw2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "deepwell:paw3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "crunch": {
+  "subtitle": "subtitles.deepwell.crunch",
+  "sounds": [
+   {
+    "name": "deepwell:crunch1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "deepwell:crunch2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "deepwell:crunch3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "grunt": {
+  "subtitle": "subtitles.deepwell.grunt",
+  "sounds": [
+   {
+    "name": "deepwell:grunt1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "deepwell:grunt2",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "hiss": {
+  "subtitle": "subtitles.deepwell.hiss",
+  "sounds": [
+   {
+    "name": "deepwell:hiss1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "deepwell:hiss2",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "cry": {
+  "subtitle": "subtitles.deepwell.cry",
+  "sounds": [
+   {
+    "name": "deepwell:cry",
+    "attenuation_distance": 56
+   }
+  ]
+ },
+ "click": {
+  "subtitle": "subtitles.deepwell.click",
+  "sounds": [
+   {
+    "name": "deepwell:click1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "deepwell:click2",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "snap": {
+  "subtitle": "subtitles.deepwell.snap",
+  "sounds": [
+   {
+    "name": "deepwell:snap",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "hurt": {
+  "subtitle": "subtitles.deepwell.hurt",
+  "sounds": [
+   {
+    "name": "deepwell:hurt1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "deepwell:hurt2",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "death": {
+  "subtitle": "subtitles.deepwell.death",
+  "sounds": [
+   {
+    "name": "deepwell:death",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "hum": {
+  "subtitle": "subtitles.deepwell.hum",
+  "sounds": [
+   {
+    "name": "deepwell:hum",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "breeze": {
+  "subtitle": "subtitles.deepwell.breeze",
+  "sounds": [
+   {
+    "name": "deepwell:breeze",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "drip": {
+  "subtitle": "subtitles.deepwell.drip",
+  "sounds": [
+   {
+    "name": "deepwell:drip1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "deepwell:drip2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "deepwell:drip3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "far_call": {
+  "subtitle": "subtitles.deepwell.far_call",
+  "sounds": [
+   {
+    "name": "deepwell:far_call1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "deepwell:far_call2",
+    "attenuation_distance": 48
+   }
+  ]
+ }
+}

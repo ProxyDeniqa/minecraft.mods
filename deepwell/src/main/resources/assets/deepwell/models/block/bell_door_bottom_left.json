@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/door_bottom_left",
+ "textures": {
+  "bottom": "deepwell:block/bell_door_bottom",
+  "top": "deepwell:block/bell_door_top"
+ },
+ "render_type": "minecraft:cutout"
+}

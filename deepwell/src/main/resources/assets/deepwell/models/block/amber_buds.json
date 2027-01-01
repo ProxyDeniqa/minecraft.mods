@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "deepwell:block/amber_buds"
+ },
+ "render_type": "minecraft:cutout"
+}

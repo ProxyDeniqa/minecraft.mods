@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "deepwell:knot_log"
+  }
+ ],
+ "result": {
+  "id": "deepwell:knot_planks",
+  "count": 4
+ }
+}

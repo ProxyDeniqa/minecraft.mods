@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "group": "wooden_fence_gate",
+ "key": {
+  "#": {
+   "item": "minecraft:stick"
+  },
+  "W": {
+   "item": "deepwell:sail_planks"
+  }
+ },
+ "pattern": [
+  "#W#",
+  "#W#"
+ ],
+ "result": {
+  "count": 1,
+  "id": "deepwell:sail_fence_gate"
+ }
+}

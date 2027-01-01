@@ -1,0 +1,12 @@
+{
+ "values": [
+  "deepwell:humstone_bricks_wall",
+  "deepwell:humstone_chipped_wall",
+  "deepwell:humstone_smooth_wall",
+  "deepwell:humstone_wall",
+  "deepwell:windstone_bricks_wall",
+  "deepwell:windstone_chipped_wall",
+  "deepwell:windstone_smooth_wall",
+  "deepwell:windstone_wall"
+ ]
+}

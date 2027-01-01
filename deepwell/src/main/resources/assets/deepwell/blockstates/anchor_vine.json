@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "deepwell:block/anchor_vine",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "deepwell:block/anchor_vine",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "deepwell:block/anchor_vine",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "deepwell:block/anchor_vine",
+   "y": 270
+  }
+ }
+}

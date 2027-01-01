@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "deepwell:block/humstone_bricks",
+    "side": "deepwell:block/humstone_bricks",
+    "top": "deepwell:block/humstone_bricks"
+  }
+}

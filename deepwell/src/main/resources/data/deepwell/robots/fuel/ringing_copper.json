@@ -1,0 +1,10 @@
+{
+ "item": "deepwell:ringing_copper",
+ "energy": 2800,
+ "motor": "reactor",
+ "others": 0.25,
+ "time": 160,
+ "sound": "minecraft:block.bell.use",
+ "volume": 3,
+ "pitch": 0.6
+}

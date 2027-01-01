@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "deepwell:block/felt_top1",
+  "bottom": "deepwell:block/bone_clay",
+  "side": "deepwell:block/felt_side1"
+ }
+}

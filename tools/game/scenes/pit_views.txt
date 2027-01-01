@@ -1,0 +1,14 @@
+20 /gamerule doDaylightCycle false
+20 /gamerule doMobSpawning false
+21 /time set 4000
+22 /gamemode spectator
+23 hud 0
+25 /execute in minecraft:overworld run tp @s -98 172 190 facing -98 10 50
+1300 shot h0
+1305 /tp @s -75 -22 150 facing 10 -36 70
+1900 shot h1
+1905 /tp @s -20 70 -5 facing -150 0 110
+2500 shot h2
+2505 /tp @s -98 -44 63 facing -60 62 170
+2700 shot h3
+2705 quit

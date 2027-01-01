@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "deepwell:block/sail_planks",
+    "side": "deepwell:block/sail_planks",
+    "top": "deepwell:block/sail_planks"
+  }
+}

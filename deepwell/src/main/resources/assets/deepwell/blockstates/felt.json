@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "deepwell:block/felt0"
+   },
+   {
+    "model": "deepwell:block/felt1"
+   },
+   {
+    "model": "deepwell:block/felt2"
+   },
+   {
+    "model": "deepwell:block/felt3"
+   }
+  ]
+ }
+}

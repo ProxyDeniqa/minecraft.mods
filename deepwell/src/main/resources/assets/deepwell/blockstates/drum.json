@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "deepwell:block/drum_horizontal",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y": {
+   "model": "deepwell:block/drum"
+  },
+  "axis=z": {
+   "model": "deepwell:block/drum_horizontal",
+   "x": 90
+  }
+ }
+}

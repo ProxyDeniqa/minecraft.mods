@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "deepwell:windstone"
+ },
+ "result": {
+  "id": "deepwell:windstone_chipped",
+  "count": 1
+ }
+}

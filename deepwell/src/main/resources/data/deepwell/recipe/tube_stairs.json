@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "wooden_stairs",
+ "key": {
+  "#": {
+   "item": "deepwell:tube_planks"
+  }
+ },
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "result": {
+  "count": 4,
+  "id": "deepwell:tube_stairs"
+ }
+}

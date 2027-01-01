@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "deepwell:block/humstone_smooth",
+    "side": "deepwell:block/humstone_smooth",
+    "top": "deepwell:block/humstone_smooth"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "deepwell:block/knot_slab"
+    },
+    "type=double": {
+      "model": "deepwell:block/knot_planks"
+    },
+    "type=top": {
+      "model": "deepwell:block/knot_slab_top"
+    }
+  }
+}

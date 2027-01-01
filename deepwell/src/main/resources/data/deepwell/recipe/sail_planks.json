@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "deepwell:sail_log"
+  }
+ ],
+ "result": {
+  "id": "deepwell:sail_planks",
+  "count": 4
+ }
+}

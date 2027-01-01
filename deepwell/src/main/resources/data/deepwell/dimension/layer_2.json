@@ -1,0 +1,10 @@
+{
+ "type": "deepwell:layer_2",
+ "generator": {
+  "type": "deepwell:toll",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "deepwell:toll"
+  }
+ }
+}

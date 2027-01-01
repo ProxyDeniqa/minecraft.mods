@@ -1,0 +1,70 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "deepwell:amber_buds",
+       "conditions": [
+        {
+         "condition": "minecraft:any_of",
+         "terms": [
+          {
+           "condition": "minecraft:match_tool",
+           "predicate": {
+            "predicates": {
+             "minecraft:enchantments": [
+              {
+               "enchantments": "minecraft:silk_touch",
+               "levels": {
+                "min": 1
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "condition": "minecraft:match_tool",
+           "predicate": {
+            "items": "minecraft:shears"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "minecraft:item",
+       "name": "deepwell:amber",
+       "conditions": [
+        {
+         "condition": "minecraft:block_state_property",
+         "block": "deepwell:amber_buds",
+         "properties": {
+          "picked": "false"
+         }
+        }
+       ],
+       "functions": [
+        {
+         "function": "minecraft:set_count",
+         "count": {
+          "type": "minecraft:uniform",
+          "min": 1,
+          "max": 2
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
