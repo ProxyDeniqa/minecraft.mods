@@ -1,0 +1,8 @@
+package com.proxydeniqa.mechforge.client;
+import com.proxydeniqa.mechforge.Build;
+/** Аргументы: parts armor trim neon inside, дальше имя=число для полей позы, например raise0=80 bend0=5. Чужая деталь: graftНОМЕР=parts:levels:броня:вставки:неон. Цвета hex. */
+public class MDump{static Build parse(String s,int radix,int a,int t,int n){String[] q=s.split(":");return Build.of(Integer.parseInt(q[0],radix),q.length>1?Integer.parseInt(q[1]):0,a,t,n,q.length>2?Integer.parseInt(q[2]):0);}public static void main(String[] a)throws Exception{Build b=parse(a[0],10,Integer.parseInt(a[1],16),Integer.parseInt(a[2],16),Integer.parseInt(a[3],16));MechPose p=new MechPose();p.time=10;
+ for(int i=5;i<a.length;i++){String[] k=a[i].split("=");if(k[0].startsWith("graft")){String[] g=k[1].split(":");p.grafts[k[0].charAt(5)-'0']=Build.of(Integer.parseInt(g[0]),Integer.parseInt(g[1]),Integer.parseInt(g[2],16),Integer.parseInt(g[3],16),Integer.parseInt(g[4],16));continue;}float v=Float.parseFloat(k[1]);char l=k[0].charAt(k[0].length()-1);if(l>='0'&&l<='2')((float[])MechPose.class.getField(k[0].substring(0,k[0].length()-1)).get(p))[l-'0']=v;else if(k[0].equals("gone"))p.gone=(int)v;else if(k[0].equals("full"))p.full=v>0;else if(k[0].equals("far"))p.far=(int)v;else MechPose.class.getField(k[0]).setFloat(p,v);}
+ StringBuilder o=new StringBuilder();int[] c=MechGeometry.palette(b,p.grafts);int[] n={0};
+ Rig.Sink s=(x,u,nx,ny,nz,sh,gl,pt)->{n[0]++;for(float f:x)o.append(f).append(' ');for(float f:u)o.append(f).append(' ');int q=c[pt];o.append(nx+" "+ny+" "+nz+" "+gl+" "+sh*(q>>16&255)/255+" "+sh*(q>>8&255)/255+" "+sh*(q&255)/255+"\n");};
+ if(a[4].equals("1"))MechGeometry.inside(b,p,s);else MechGeometry.build(b,p,s);System.err.println("quads "+n[0]);System.out.print(o);}}

@@ -1,0 +1,34 @@
+20 /gamerule doMobSpawning false
+22 /gamemode creative
+25 /execute in minecraft:overworld run tp @s -170 128 185 180 0
+300 dev build 00000000
+600 dev ride
+700 dev me seat
+720 dev park -98 30 63 0
+880 dev me down0
+1140 dev me land0
+1141 f5 1
+1160 shot r0
+1161 f5 0
+1170 dev park 60 480 10 0
+1280 dev me up0
+1360 f5 1
+1380 shot r1
+1381 f5 0
+1420 dev park -98 30 63 0
+1580 dev me down1
+1840 dev me land1
+1870 dev park 60 480 10 0
+1980 dev me up1
+2120 dev park -98 30 63 0
+2280 dev me down2
+2540 dev me land2
+2570 dev park 60 480 10 0
+2680 dev me up2
+2820 dev tank end
+2825 dev park -98 30 63 0
+3020 dev park -540 40 390 0
+3150 dev me layer2
+3220 dev park -540 480 390 0
+3340 dev me back1
+3350 quit

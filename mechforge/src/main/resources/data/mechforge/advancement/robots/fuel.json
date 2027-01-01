@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/step",
+  "display": {
+    "icon": {
+      "id": "minecraft:coal"
+    },
+    "title": {
+      "translate": "advancement.mechforge.fuel"
+    },
+    "description": {
+      "translate": "advancement.mechforge.fuel.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

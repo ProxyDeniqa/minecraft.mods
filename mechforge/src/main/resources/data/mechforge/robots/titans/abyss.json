@@ -1,0 +1,16 @@
+{
+  "look": "abyss",
+  "biomes": [],
+  "arms": {
+    "blades": 2,
+    "claws": 2,
+    "cannons": 1
+  },
+  "back": {
+    "wings": 2,
+    "none": 1
+  },
+  "core": {
+    "void": 1
+  }
+}

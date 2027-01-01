@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/step",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.mechforge.skill"
+    },
+    "description": {
+      "translate": "advancement.mechforge.skill.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

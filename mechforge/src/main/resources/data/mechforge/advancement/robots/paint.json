@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/assemble",
+  "display": {
+    "icon": {
+      "id": "minecraft:purple_dye"
+    },
+    "title": {
+      "translate": "advancement.mechforge.paint"
+    },
+    "description": {
+      "translate": "advancement.mechforge.paint.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "mechforge:robots/titan",
+  "display": {
+    "icon": {
+      "id": "minecraft:campfire"
+    },
+    "title": {
+      "translate": "advancement.mechforge.lord"
+    },
+    "description": {
+      "translate": "advancement.mechforge.lord.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

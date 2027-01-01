@@ -1,0 +1,6 @@
+{
+  "armor": 15,
+  "health": 165,
+  "price": {"iron": 16, "netherite": 2},
+  "weight": 76
+}

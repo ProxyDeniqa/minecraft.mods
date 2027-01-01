@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/wreck",
+  "display": {
+    "icon": {
+      "id": "mechforge:blueprint"
+    },
+    "title": {
+      "translate": "advancement.mechforge.blueprint"
+    },
+    "description": {
+      "translate": "advancement.mechforge.blueprint.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

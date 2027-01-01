@@ -1,0 +1,6 @@
+{
+  "energy": 2400,
+  "price": {"iron": 8, "diamond": 3},
+  "thrift": 0.6,
+  "weight": 16
+}

@@ -1,0 +1,6 @@
+{
+  "health": 7,
+  "price": {"iron": 8, "netherite": 1},
+  "range": 36,
+  "weight": 14
+}

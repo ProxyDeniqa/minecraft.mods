@@ -1,0 +1,23 @@
+{
+  "look": "moss",
+  "biomes": [],
+  "head": {
+    "raven": 1,
+    "dragon": 2
+  },
+  "arms": {
+    "claws": 3,
+    "fists": 2
+  },
+  "legs": {
+    "spring": 4,
+    "common": 1
+  },
+  "back": {
+    "none": 1
+  },
+  "core": {
+    "void": 2,
+    "storm": 1
+  }
+}

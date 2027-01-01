@@ -1,0 +1,23 @@
+{
+  "parent": "mechforge:robots/skill",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.mechforge.ultimate"
+    },
+    "description": {
+      "translate": "advancement.mechforge.ultimate.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 30
+  }
+}

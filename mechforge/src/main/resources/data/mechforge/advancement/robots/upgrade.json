@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/assemble",
+  "display": {
+    "icon": {
+      "id": "minecraft:copper_ingot"
+    },
+    "title": {
+      "translate": "advancement.mechforge.upgrade"
+    },
+    "description": {
+      "translate": "advancement.mechforge.upgrade.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

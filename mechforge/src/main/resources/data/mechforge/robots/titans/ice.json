@@ -1,0 +1,20 @@
+{
+  "look": "ice",
+  "biomes": [],
+  "head": {
+    "raven": 3,
+    "knight": 2
+  },
+  "arms": {
+    "blades": 3,
+    "claws": 3,
+    "fists": 1
+  },
+  "legs": {
+    "spring": 5,
+    "common": 1
+  },
+  "core": {
+    "frost": 1
+  }
+}

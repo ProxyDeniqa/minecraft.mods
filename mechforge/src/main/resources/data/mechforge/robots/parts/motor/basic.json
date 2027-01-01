@@ -1,0 +1,6 @@
+{
+  "energy": 2000,
+  "price": {"iron": 6, "copper": 6},
+  "thrift": 1,
+  "weight": 6
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/step",
+  "display": {
+    "icon": {
+      "id": "minecraft:chain"
+    },
+    "title": {
+      "translate": "advancement.mechforge.weld"
+    },
+    "description": {
+      "translate": "advancement.mechforge.weld.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

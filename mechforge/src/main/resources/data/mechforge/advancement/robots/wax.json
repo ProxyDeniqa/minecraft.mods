@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/assemble",
+  "display": {
+    "icon": {
+      "id": "minecraft:honeycomb"
+    },
+    "title": {
+      "translate": "advancement.mechforge.wax"
+    },
+    "description": {
+      "translate": "advancement.mechforge.wax.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

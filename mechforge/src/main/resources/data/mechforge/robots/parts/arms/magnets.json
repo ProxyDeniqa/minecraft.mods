@@ -1,0 +1,6 @@
+{
+  "damage": 10.5,
+  "price": {"iron": 12, "redstone_block": 3},
+  "reach": 7.5,
+  "weight": 25
+}

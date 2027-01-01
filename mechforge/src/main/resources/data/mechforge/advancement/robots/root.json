@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "mechforge:hangar"
+    },
+    "title": {
+      "translate": "advancement.mechforge.root"
+    },
+    "description": {
+      "translate": "advancement.mechforge.root.text"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/deepslate_tiles.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "start": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

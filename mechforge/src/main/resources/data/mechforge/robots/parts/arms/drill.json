@@ -1,0 +1,6 @@
+{
+  "damage": 4,
+  "price": {"iron": 10, "netherite": 1},
+  "reach": 6,
+  "weight": 30
+}

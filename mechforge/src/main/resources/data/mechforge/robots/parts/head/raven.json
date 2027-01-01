@@ -1,0 +1,6 @@
+{
+  "health": 8,
+  "price": {"iron": 8, "diamond": 4},
+  "range": 46,
+  "weight": 9
+}

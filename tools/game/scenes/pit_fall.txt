@@ -1,0 +1,30 @@
+20 /gamerule doDaylightCycle false
+20 /gamerule doMobSpawning false
+21 /time set 4000
+22 /gamemode spectator
+23 hud 0
+30 /execute in minecraft:overworld run tp @s -98 175 215 facing -98 20 60
+500 shot h0
+505 /execute in minecraft:overworld run tp @s -98 150 63 facing -97 0 62
+700 shot h1
+705 /execute in minecraft:overworld run tp @s -203 70 66 facing -40 0 60
+900 shot h2
+905 /execute in minecraft:overworld run tp @s -45 -36 -22 facing -98 0 63
+1100 shot h3
+1105 /execute in minecraft:overworld run tp @s -98 -20 63 facing -20 -30 95
+1300 shot h4
+1305 /gamemode survival
+1306 /execute in minecraft:overworld run tp @s -98 45 63 0 40
+1310 dev me fall0
+1325 shot h5
+1350 dev me fall1
+1352 shot h6
+1420 dev me fall2
+1425 shot h7
+2000 dev me landed
+2005 shot h8
+2008 /gamemode creative
+2021 /execute in deepwell:layer_1 run tp @s 60 482 10
+2060 dev me up
+2150 shot h9
+2155 quit

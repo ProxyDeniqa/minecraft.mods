@@ -1,0 +1,22 @@
+{
+  "look": "sea",
+  "biomes": [],
+  "head": {
+    "knight": 2,
+    "cyclops": 1
+  },
+  "arms": {
+    "magnets": 3,
+    "cannons": 1
+  },
+  "legs": {
+    "spring": 2,
+    "common": 2
+  },
+  "back": {
+    "tail": 4
+  },
+  "core": {
+    "storm": 1
+  }
+}

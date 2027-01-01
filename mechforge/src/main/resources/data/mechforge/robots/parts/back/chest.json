@@ -1,0 +1,12 @@
+{
+  "boost": 0,
+  "climb": 0,
+  "climbCost": 0,
+  "cruise": 0,
+  "cruiseCost": 0,
+  "hoverCost": 0,
+  "lift": 0,
+  "price": {"iron": 4, "copper": 4},
+  "sink": 0,
+  "weight": 9
+}

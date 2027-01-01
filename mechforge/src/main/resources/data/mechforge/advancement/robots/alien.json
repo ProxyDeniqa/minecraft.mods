@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/titan",
+  "display": {
+    "icon": {
+      "id": "minecraft:piston"
+    },
+    "title": {
+      "translate": "advancement.mechforge.alien"
+    },
+    "description": {
+      "translate": "advancement.mechforge.alien.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

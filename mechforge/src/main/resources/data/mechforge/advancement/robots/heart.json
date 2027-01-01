@@ -1,0 +1,23 @@
+{
+  "parent": "mechforge:robots/lord",
+  "display": {
+    "icon": {
+      "id": "mechforge:flame_heart"
+    },
+    "title": {
+      "translate": "advancement.mechforge.heart"
+    },
+    "description": {
+      "translate": "advancement.mechforge.heart.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

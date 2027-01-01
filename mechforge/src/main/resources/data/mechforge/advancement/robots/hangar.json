@@ -1,0 +1,27 @@
+{
+  "parent": "mechforge:robots/root",
+  "display": {
+    "icon": {
+      "id": "mechforge:hangar"
+    },
+    "title": {
+      "translate": "advancement.mechforge.hangar"
+    },
+    "description": {
+      "translate": "advancement.mechforge.hangar.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mechforge:hangar"
+          }
+        ]
+      }
+    }
+  }
+}

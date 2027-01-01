@@ -1,0 +1,23 @@
+{
+  "parent": "mechforge:robots/skill",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_crystal"
+    },
+    "title": {
+      "translate": "advancement.mechforge.crystal"
+    },
+    "description": {
+      "translate": "advancement.mechforge.crystal.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 30
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "mechforge:robots/alien",
+  "display": {
+    "icon": {
+      "id": "minecraft:crafting_table"
+    },
+    "title": {
+      "translate": "advancement.mechforge.five"
+    },
+    "description": {
+      "translate": "advancement.mechforge.five.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

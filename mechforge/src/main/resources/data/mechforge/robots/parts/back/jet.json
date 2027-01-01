@@ -1,0 +1,12 @@
+{
+  "boost": 1.4,
+  "climb": 0.78,
+  "climbCost": 1.5,
+  "cruise": 0.84,
+  "cruiseCost": 1.2,
+  "hoverCost": 0.75,
+  "lift": 175,
+  "price": {"iron": 12, "diamond": 3, "blaze_rod": 4},
+  "sink": 0,
+  "weight": 20
+}

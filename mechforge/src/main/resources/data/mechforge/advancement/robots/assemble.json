@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/hangar",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_block"
+    },
+    "title": {
+      "translate": "advancement.mechforge.assemble"
+    },
+    "description": {
+      "translate": "advancement.mechforge.assemble.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

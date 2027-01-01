@@ -1,0 +1,6 @@
+{
+  "armor": 6,
+  "health": 95,
+  "price": {"iron": 14, "copper": 8},
+  "weight": 26
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/step",
+  "display": {
+    "icon": {
+      "id": "mechforge:marine_kit"
+    },
+    "title": {
+      "translate": "advancement.mechforge.ship"
+    },
+    "description": {
+      "translate": "advancement.mechforge.ship.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

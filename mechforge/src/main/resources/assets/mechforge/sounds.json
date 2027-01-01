@@ -1,0 +1,632 @@
+{
+  "step": {
+    "subtitle": "subtitles.mechforge.step",
+    "sounds": [
+      {
+        "name": "mechforge:mech/step1",
+        "attenuation_distance": 88
+      },
+      {
+        "name": "mechforge:mech/step2",
+        "attenuation_distance": 88
+      },
+      {
+        "name": "mechforge:mech/step3",
+        "attenuation_distance": 88
+      }
+    ]
+  },
+  "servo": {
+    "subtitle": "subtitles.mechforge.servo",
+    "sounds": [
+      {
+        "name": "mechforge:mech/servo1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "mechforge:mech/servo2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "mechforge:mech/servo3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "jump": {
+    "subtitle": "subtitles.mechforge.jump",
+    "sounds": [
+      {
+        "name": "mechforge:mech/jump",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "land": {
+    "subtitle": "subtitles.mechforge.land",
+    "sounds": [
+      {
+        "name": "mechforge:mech/land",
+        "attenuation_distance": 144
+      }
+    ]
+  },
+  "swing": {
+    "subtitle": "subtitles.mechforge.swing",
+    "sounds": [
+      {
+        "name": "mechforge:mech/swing1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "mechforge:mech/swing2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "slash": {
+    "subtitle": "subtitles.mechforge.slash",
+    "sounds": [
+      {
+        "name": "mechforge:mech/slash1",
+        "attenuation_distance": 72
+      },
+      {
+        "name": "mechforge:mech/slash2",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "hit": {
+    "subtitle": "subtitles.mechforge.hit",
+    "sounds": [
+      {
+        "name": "mechforge:mech/hit1",
+        "attenuation_distance": 120
+      },
+      {
+        "name": "mechforge:mech/hit2",
+        "attenuation_distance": 120
+      },
+      {
+        "name": "mechforge:mech/hit3",
+        "attenuation_distance": 120
+      }
+    ]
+  },
+  "cut": {
+    "subtitle": "subtitles.mechforge.cut",
+    "sounds": [
+      {
+        "name": "mechforge:mech/cut1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "mechforge:mech/cut2",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "drill": {
+    "subtitle": "subtitles.mechforge.drill",
+    "sounds": [
+      {
+        "name": "mechforge:mech/drill",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "grind": {
+    "subtitle": "subtitles.mechforge.grind",
+    "sounds": [
+      {
+        "name": "mechforge:mech/grind1",
+        "attenuation_distance": 88
+      },
+      {
+        "name": "mechforge:mech/grind2",
+        "attenuation_distance": 88
+      },
+      {
+        "name": "mechforge:mech/grind3",
+        "attenuation_distance": 88
+      }
+    ]
+  },
+  "dock": {
+    "subtitle": "subtitles.mechforge.dock",
+    "sounds": [
+      {
+        "name": "mechforge:mech/dock",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "weld": {
+    "subtitle": "subtitles.mechforge.weld",
+    "sounds": [
+      {
+        "name": "mechforge:mech/weld1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "mechforge:mech/weld2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "mechforge:mech/weld3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "boot": {
+    "subtitle": "subtitles.mechforge.boot",
+    "sounds": [
+      {
+        "name": "mechforge:mech/boot",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "sleep": {
+    "subtitle": "subtitles.mechforge.sleep",
+    "sounds": [
+      {
+        "name": "mechforge:mech/sleep",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "break": {
+    "subtitle": "subtitles.mechforge.break",
+    "sounds": [
+      {
+        "name": "mechforge:mech/break",
+        "attenuation_distance": 144
+      }
+    ]
+  },
+  "repair": {
+    "subtitle": "subtitles.mechforge.repair",
+    "sounds": [
+      {
+        "name": "mechforge:mech/repair1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "mechforge:mech/repair2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "hatch": {
+    "subtitle": "subtitles.mechforge.hatch",
+    "sounds": [
+      {
+        "name": "mechforge:mech/hatch",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "lift": {
+    "subtitle": "subtitles.mechforge.lift",
+    "sounds": [
+      {
+        "name": "mechforge:mech/lift",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "seal": {
+    "subtitle": "subtitles.mechforge.seal",
+    "sounds": [
+      {
+        "name": "mechforge:mech/seal",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "voice_dragon": {
+    "subtitle": "subtitles.mechforge.voice_dragon",
+    "sounds": [
+      {
+        "name": "mechforge:mech/voice_dragon",
+        "attenuation_distance": 176
+      }
+    ]
+  },
+  "voice_knight": {
+    "subtitle": "subtitles.mechforge.voice_knight",
+    "sounds": [
+      {
+        "name": "mechforge:mech/voice_knight",
+        "attenuation_distance": 176
+      }
+    ]
+  },
+  "voice_cyclops": {
+    "subtitle": "subtitles.mechforge.voice_cyclops",
+    "sounds": [
+      {
+        "name": "mechforge:mech/voice_cyclops",
+        "attenuation_distance": 176
+      }
+    ]
+  },
+  "beam_charge": {
+    "subtitle": "subtitles.mechforge.beam_charge",
+    "sounds": [
+      {
+        "name": "mechforge:mech/beam_charge",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "beam_fire": {
+    "subtitle": "subtitles.mechforge.beam_fire",
+    "sounds": [
+      {
+        "name": "mechforge:mech/beam_fire",
+        "attenuation_distance": 240
+      }
+    ]
+  },
+  "beam": {
+    "subtitle": "subtitles.mechforge.beam",
+    "sounds": [
+      {
+        "name": "mechforge:mech/beam",
+        "attenuation_distance": 200
+      }
+    ]
+  },
+  "beam_fade": {
+    "subtitle": "subtitles.mechforge.beam_fade",
+    "sounds": [
+      {
+        "name": "mechforge:mech/beam_fade",
+        "attenuation_distance": 144
+      }
+    ]
+  },
+  "laser_fire": {
+    "subtitle": "subtitles.mechforge.laser_fire",
+    "sounds": [
+      {
+        "name": "mechforge:mech/laser_fire",
+        "attenuation_distance": 200
+      }
+    ]
+  },
+  "laser": {
+    "subtitle": "subtitles.mechforge.laser",
+    "sounds": [
+      {
+        "name": "mechforge:mech/laser",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "surge": {
+    "subtitle": "subtitles.mechforge.surge",
+    "sounds": [
+      {
+        "name": "mechforge:mech/surge",
+        "attenuation_distance": 200
+      }
+    ]
+  },
+  "shatter": {
+    "subtitle": "subtitles.mechforge.shatter",
+    "sounds": [
+      {
+        "name": "mechforge:mech/shatter1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "mechforge:mech/shatter2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "mechforge:mech/shatter3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "shock_charge": {
+    "subtitle": "subtitles.mechforge.shock_charge",
+    "sounds": [
+      {
+        "name": "mechforge:mech/shock_charge",
+        "attenuation_distance": 144
+      }
+    ]
+  },
+  "shock": {
+    "subtitle": "subtitles.mechforge.shock",
+    "sounds": [
+      {
+        "name": "mechforge:mech/shock",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "field": {
+    "subtitle": "subtitles.mechforge.field",
+    "sounds": [
+      {
+        "name": "mechforge:mech/field",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "sting": {
+    "subtitle": "subtitles.mechforge.sting",
+    "sounds": [
+      {
+        "name": "mechforge:mech/sting",
+        "attenuation_distance": 112
+      }
+    ]
+  },
+  "tail": {
+    "subtitle": "subtitles.mechforge.tail",
+    "sounds": [
+      {
+        "name": "mechforge:mech/tail1",
+        "attenuation_distance": 80
+      },
+      {
+        "name": "mechforge:mech/tail2",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "wings_open": {
+    "subtitle": "subtitles.mechforge.wings_open",
+    "sounds": [
+      {
+        "name": "mechforge:mech/wings_open",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "wings_close": {
+    "subtitle": "subtitles.mechforge.wings_close",
+    "sounds": [
+      {
+        "name": "mechforge:mech/wings_close",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "flap": {
+    "subtitle": "subtitles.mechforge.flap",
+    "sounds": [
+      {
+        "name": "mechforge:mech/flap1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "mechforge:mech/flap2",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "wind": {
+    "subtitle": "subtitles.mechforge.wind",
+    "sounds": [
+      {
+        "name": "mechforge:mech/wind",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "boost": {
+    "subtitle": "subtitles.mechforge.boost",
+    "sounds": [
+      {
+        "name": "mechforge:mech/boost",
+        "attenuation_distance": 144
+      }
+    ]
+  },
+  "upgrade": {
+    "subtitle": "subtitles.mechforge.upgrade",
+    "sounds": [
+      {
+        "name": "mechforge:mech/upgrade",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "ready": {
+    "subtitle": "subtitles.mechforge.ready",
+    "sounds": [
+      {
+        "name": "mechforge:mech/ready",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "hook": {
+    "subtitle": "subtitles.mechforge.hook",
+    "sounds": [
+      {
+        "name": "mechforge:mech/hook",
+        "attenuation_distance": 112
+      }
+    ]
+  },
+  "quake": {
+    "subtitle": "subtitles.mechforge.quake",
+    "sounds": [
+      {
+        "name": "mechforge:mech/quake",
+        "attenuation_distance": 176
+      }
+    ]
+  },
+  "siege": {
+    "subtitle": "subtitles.mechforge.siege",
+    "sounds": [
+      {
+        "name": "mechforge:mech/siege",
+        "attenuation_distance": 112
+      }
+    ]
+  },
+  "phantom": {
+    "subtitle": "subtitles.mechforge.phantom",
+    "sounds": [
+      {
+        "name": "mechforge:mech/phantom",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "guard": {
+    "subtitle": "subtitles.mechforge.guard",
+    "sounds": [
+      {
+        "name": "mechforge:mech/guard",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "rocket": {
+    "subtitle": "subtitles.mechforge.rocket",
+    "sounds": [
+      {
+        "name": "mechforge:mech/rocket",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "boom": {
+    "subtitle": "subtitles.mechforge.boom",
+    "sounds": [
+      {
+        "name": "mechforge:mech/boom",
+        "attenuation_distance": 176
+      }
+    ]
+  },
+  "orbit": {
+    "subtitle": "subtitles.mechforge.orbit",
+    "sounds": [
+      {
+        "name": "mechforge:mech/orbit",
+        "attenuation_distance": 240
+      }
+    ]
+  },
+  "meteor": {
+    "subtitle": "subtitles.mechforge.meteor",
+    "sounds": [
+      {
+        "name": "mechforge:mech/meteor",
+        "attenuation_distance": 208
+      }
+    ]
+  },
+  "ice": {
+    "subtitle": "subtitles.mechforge.ice",
+    "sounds": [
+      {
+        "name": "mechforge:mech/ice",
+        "attenuation_distance": 176
+      }
+    ]
+  },
+  "thunder": {
+    "subtitle": "subtitles.mechforge.thunder",
+    "sounds": [
+      {
+        "name": "mechforge:mech/thunder",
+        "attenuation_distance": 240
+      }
+    ]
+  },
+  "hole": {
+    "subtitle": "subtitles.mechforge.hole",
+    "sounds": [
+      {
+        "name": "mechforge:mech/hole",
+        "attenuation_distance": 208
+      }
+    ]
+  },
+  "tear": {
+    "subtitle": "subtitles.mechforge.tear",
+    "sounds": [
+      {
+        "name": "mechforge:mech/tear",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "clank": {
+    "subtitle": "subtitles.mechforge.clank",
+    "sounds": [
+      {
+        "name": "mechforge:mech/clank",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "voice_raven": {
+    "subtitle": "subtitles.mechforge.voice_raven",
+    "sounds": [
+      {
+        "name": "mechforge:mech/voice_raven",
+        "attenuation_distance": 176
+      }
+    ]
+  },
+  "inhale": {
+    "subtitle": "subtitles.mechforge.inhale",
+    "sounds": [
+      {
+        "name": "mechforge:mech/inhale",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "scream": {
+    "subtitle": "subtitles.mechforge.scream",
+    "sounds": [
+      {
+        "name": "mechforge:mech/scream",
+        "attenuation_distance": 200
+      }
+    ]
+  },
+  "cannon": {
+    "subtitle": "subtitles.mechforge.cannon",
+    "sounds": [
+      {
+        "name": "mechforge:mech/cannon",
+        "attenuation_distance": 144
+      }
+    ]
+  },
+  "splash": {
+    "subtitle": "subtitles.mechforge.splash",
+    "sounds": [
+      {
+        "name": "mechforge:mech/splash",
+        "attenuation_distance": 112
+      }
+    ]
+  },
+  "snap": {
+    "subtitle": "subtitles.mechforge.snap",
+    "sounds": [
+      {
+        "name": "mechforge:mech/snap",
+        "attenuation_distance": 96
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "capacity": 105,
+  "jump": 1.12,
+  "price": {"iron": 10, "diamond": 4},
+  "run": 0.64,
+  "step": 2.1,
+  "walk": 0.35
+}

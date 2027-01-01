@@ -1,0 +1,20 @@
+{
+  "parent": "mechforge:robots/alien",
+  "display": {
+    "icon": {
+      "id": "mechforge:hangar"
+    },
+    "title": {
+      "translate": "advancement.mechforge.claim"
+    },
+    "description": {
+      "translate": "advancement.mechforge.claim.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

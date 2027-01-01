@@ -1,0 +1,22 @@
+{
+  "look": "sand",
+  "biomes": [],
+  "head": {
+    "dragon": 2,
+    "cyclops": 3
+  },
+  "arms": {
+    "drill": 3,
+    "cannons": 3
+  },
+  "legs": {
+    "heavy": 3,
+    "spring": 1
+  },
+  "back": {
+    "tail": 3
+  },
+  "core": {
+    "flame": 1
+  }
+}

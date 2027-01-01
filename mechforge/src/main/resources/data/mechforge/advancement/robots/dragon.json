@@ -1,0 +1,23 @@
+{
+  "parent": "mechforge:robots/crystal",
+  "display": {
+    "icon": {
+      "id": "mechforge:dragon_scale"
+    },
+    "title": {
+      "translate": "advancement.mechforge.dragon"
+    },
+    "description": {
+      "translate": "advancement.mechforge.dragon.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 30
+  }
+}

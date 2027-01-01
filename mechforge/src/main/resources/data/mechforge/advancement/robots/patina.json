@@ -1,0 +1,23 @@
+{
+  "parent": "mechforge:robots/assemble",
+  "display": {
+    "icon": {
+      "id": "minecraft:oxidized_copper"
+    },
+    "title": {
+      "translate": "advancement.mechforge.patina"
+    },
+    "description": {
+      "translate": "advancement.mechforge.patina.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 30
+  }
+}

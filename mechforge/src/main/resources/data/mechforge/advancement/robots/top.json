@@ -1,0 +1,23 @@
+{
+  "parent": "mechforge:robots/upgrade",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_ingot"
+    },
+    "title": {
+      "translate": "advancement.mechforge.top"
+    },
+    "description": {
+      "translate": "advancement.mechforge.top.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

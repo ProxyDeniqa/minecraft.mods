@@ -1,0 +1,23 @@
+{
+  "parent": "mechforge:robots/skill",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.mechforge.titan"
+    },
+    "description": {
+      "translate": "advancement.mechforge.titan.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 30
+  }
+}

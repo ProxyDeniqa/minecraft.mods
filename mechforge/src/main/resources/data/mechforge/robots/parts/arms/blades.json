@@ -1,0 +1,6 @@
+{
+  "damage": 10.5,
+  "price": {"iron": 8, "diamond": 4},
+  "reach": 7,
+  "weight": 16
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "mechforge:block/hangar"
+  },
+  "facing=east": {
+   "model": "mechforge:block/hangar",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "mechforge:block/hangar",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "mechforge:block/hangar",
+   "y": 270
+  }
+ }
+}
