@@ -4,7 +4,6 @@ import com.proxydeniqa.deepwell.land.Edge;
 import com.proxydeniqa.deepwell.land.Pit;
 import com.proxydeniqa.deepwell.land.Toll;
 import com.proxydeniqa.mechforge.Mech;
-import com.proxydeniqa.mechforge.MechApi;
 import com.proxydeniqa.mechforge.Titan;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -18,24 +17,28 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /** Дорога между слоями: упал в дыру - вылетел из расщелины ниже, поднялся до расщелины - вышел выше. Пешком, на роботе, на крыльях. */
 final class Passage {
     /** Выше этого забирает наверх: в горле слоя 1 и в расщелине слоя 2. Те же числа в Gate. */
     private static final int UP_1 = 503, UP_2 = 477;
-    /** Роботу в слое 2 хватает прыжка с края свода (он кончается на 466): крюком выше зацепиться не за что. */
-    private static final int UP_2_MECH = 469;
     /** Здесь вылетают сверху: в слое 1 внутри горла, между стен. */
     private static final int ARRIVE_1 = 490, ARRIVE_2 = Edge.VAULT + 10;
     /** Кого переносили и когда: сразу обратно не бросает. */
@@ -58,14 +61,22 @@ final class Passage {
                 event.setCanceled(true);
             }
         });
+        // Чёрное дно огромное и тёмное: без этого там сами заводятся десятки мобов и занимают место тех, что должны быть на острове.
+        NeoForge.EVENT_BUS.addListener((MobSpawnEvent.PositionCheck event) -> {
+            if (event.getSpawnType() == MobSpawnType.NATURAL && Pit.inside(event.getX(), event.getY(), event.getZ()) && event.getLevel().getLevel().dimension() == Level.OVERWORLD && PitDigger.state(event.getLevel().getLevel().getServer()).open()) {
+                event.setResult(MobSpawnEvent.PositionCheck.Result.FAIL);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post event) -> {
+            if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD && level.getGameTime() % 20 == 0 && PitDigger.state(level.getServer()).open()) {
+                sweep(level);
+            }
+        });
         // Туман горла держит: сквозь него летят медленно и успевают увидеть стены. Скорость меняет та сторона, что ведёт игрока или робота.
         NeoForge.EVENT_BUS.addListener((EntityTickEvent.Pre event) -> {
             Entity one = event.getEntity();
             if (one.level().dimension() != DeepwellMod.LAYER_1 || one.getY() < Edge.VAULT - 2 || one.getY() > UP_1 + 6 || !(one instanceof Player || one instanceof Mech) || !one.isControlledByLocalInstance()) {
                 return;
-            }
-            if (MechApi.hangs(one)) {
-                return; // держит крюк: раскачку не гасим
             }
             Vec3 speed = one.getDeltaMovement();
             if (speed.y < -0.6 && !one.onGround() && !(one instanceof Player player && (player.isFallFlying() || player.isSpectator() || player.getAbilities().flying))) {
@@ -89,7 +100,7 @@ final class Passage {
             if (goal == null || one instanceof ItemEntity && !goal.down) {
                 return;
             }
-            boolean now = goal.down ? one.getY() < (level.dimension() == Level.OVERWORLD ? Pit.GO : 34) : one.getY() > (level.dimension() == DeepwellMod.LAYER_1 ? UP_1 : one instanceof Mech ? UP_2_MECH : UP_2);
+            boolean now = goal.down ? one.getY() < (level.dimension() == Level.OVERWORLD ? Pit.GO : 34) : one.getY() > (level.dimension() == DeepwellMod.LAYER_1 ? UP_1 : UP_2);
             if (!now) { // земля по ту сторону готовится заранее, чтобы не было рывка
                 if (!(one instanceof ItemEntity) && one.tickCount % 20 == 0) {
                     ChunkPos chunk = new ChunkPos(BlockPos.containing(goal.at));
@@ -113,6 +124,20 @@ final class Passage {
                 }
             }
         });
+    }
+
+    /** Кто упал или завёлся на самом дне, тот пропадает в бездне. Не трогает зверей с острова, названных, приручённых, с подобранными вещами, в лодках и вагонетках. */
+    private static void sweep(ServerLevel level) {
+        AABB floor = new AABB(Pit.X0, Pit.DARK - 2, Pit.Z0, Pit.X0 + Pit.W, Pit.GO, Pit.Z0 + Pit.L);
+        for (Mob one : level.getEntitiesOfClass(Mob.class, floor, Passage::stray)) {
+            one.discard();
+        }
+    }
+
+    private static boolean stray(Mob one) {
+        MobCategory kind = one.getType().getCategory();
+        return (kind == MobCategory.MONSTER || kind == MobCategory.AMBIENT) && !(one instanceof Beast) && !one.hasCustomName() && !one.isPersistenceRequired() && !one.requiresCustomPersistence()
+                && !one.isPassenger() && !one.isVehicle() && !one.isLeashed() && Pit.inside(one.getX(), one.getY(), one.getZ());
     }
 
     private static void soft(ServerLevel level, Entity one) {

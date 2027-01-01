@@ -16,6 +16,7 @@ uniform vec3 Rock;
 uniform vec3 Fog;
 uniform vec4 Marks;     // the Pillar (x, z), the waterfall (x, z)
 uniform sampler2D Land; // map of the whole layer: colour and height
+uniform sampler2D Above; // the hills and islands over the pit
 uniform sampler2D Mouth; // the shore of the island pit: blocks to the shore * 2 + 20
 uniform vec3 AirColor;
 uniform vec3 SkyColor;
@@ -23,6 +24,7 @@ uniform vec4 Sky;       // night 0..1, rain 0..1, far land 0..1, fog on or off
 uniform vec4 Drift;
 uniform float Dim;      // how much darker the world itself is down here
 uniform float Layer;
+uniform float Pack;     // 1 = a shader pack made the frame: leave its blocks and its fog alone, draw only what the world does not have
 uniform vec3 Sea;       // far water
 uniform mat4 Bells0;    // layer 2: giant stone bells under the vault (x, z, lower edge, radius)
 uniform mat4 Bells1;
@@ -313,15 +315,10 @@ float shore(vec2 p) {
     return any(lessThan(m, vec2(0.0))) || any(greaterThan(m, vec2(1.0))) ? -10.0 : (texture(Mouth, m).r * 255.0 - 20.0) / 2.0;
 }
 
-// Blocks to the wall: below zero = open. Same as Edge.throat. Above the shore stand the hills of the island.
+// Blocks to the wall: below zero = open. Same as Edge.throat.
 float throat(vec3 q) {
     float t = clamp((q.y - Shaft.y) / MORPH, 0.0, 1.0);
     float wall = mix(gap(q.xz, Rift), -shore(q.xz), t);
-    if (q.y > RIM) { // ragged skyline: the hills are of different height all around
-        vec2 b = floor(q.xz / 3.0) * 3.0;
-        float hill = 8.0 + 95.0 * pow(noise3(vec3(b * 0.017, 4.0)), 1.7) + 9.0 * noise3(vec3(b * 0.11, 8.0));
-        wall = max(wall, -60.0) - max(0.0, q.y - RIM - hill) * 3.0;
-    }
     return wall + 2.6 * (noise3(vec3(q.x * 0.1, q.y * 0.07, q.z * 0.1)) * 2.0 - 1.0) + 1.5 * (noise3(vec3(0.5, q.y * 0.17, (q.x + q.z) * 0.02)) * 2.0 - 1.0);
 }
 
@@ -331,19 +328,47 @@ vec3 heaven(vec3 dir) {
     return mix(SkyColor, vec3(dot(SkyColor, vec3(0.33))) * 0.8, Sky.y) + star * Sky.x * (1.0 - Sky.y);
 }
 
-// Floating islands over the pit, seen from below: a cone of rock with a green edge.
-void islet(vec3 dir, vec3 mid, float wide, float day, inout vec3 color) {
-    for (int i = 0; i < 7; i++) {
-        float k = float(i) / 6.0;
-        float y = mid.y + wide * 0.9 * k;
-        vec2 q = floor((Cam.xz + dir.xz / dir.y * (y - Cam.y)) / 2.0) * 2.0;
-        float edge = wide * (0.12 + 0.88 * pow(k, 0.7)) * (0.7 + 0.6 * noise3(vec3(q * 0.09, mid.x)));
-        if (length(q - mid.xz) < edge) {
-            float grain = 0.82 + 0.3 * hash13(vec3(q, float(i)));
-            color = mix(k > 0.95 ? vec3(0.17, 0.23, 0.10) : vec3(0.20, 0.17, 0.15) * (0.7 + 0.5 * k), SkyColor, 0.18) * grain * day;
-            return;
-        }
+// Everything that stands and floats over the pit on the island, taken from the real world (tools/deep/pit/sky).
+// Four maps 512x512, one block each: land (colour, top), lower floating layer (colour, bottom), second one, tops of both. Heights from the old water, 62.
+bool above(vec3 dir, float start, float day, inout vec3 color) {
+    if (textureSize(Above, 0).x != 1024) {
+        return false;
     }
+    float t = start;
+    float low = Cam.y + dir.y * t - RIM;
+    for (int i = 0; i < 260; i++) {
+        float next = t + 1.6 + (t - start) * 0.004;
+        vec3 q = Cam + dir * next;
+        float high = q.y - RIM;
+        ivec2 c = ivec2(floor(q.xz)) + 256; // the middle of the maps is the middle of the pit
+        if (low > 255.0 || c.x < 0 || c.y < 0 || c.x > 511 || c.y > 511) {
+            return false;
+        }
+        vec4 land_ = texelFetch(Above, c, 0);
+        vec4 one = texelFetch(Above, c + ivec2(512, 0), 0);
+        vec4 two = texelFetch(Above, c + ivec2(0, 512), 0);
+        vec2 tops = texelFetch(Above, c + ivec2(512, 512), 0).rg * 255.0;
+        vec3 its = vec3(-1.0);
+        float face = 0.8;
+        if (land_.a > 0.0 && low < land_.a * 255.0) {
+            its = land_.rgb;
+            face = 0.62 + 0.2 * noise3(vec3(floor(q / 3.0)) * 0.7);
+        } else if (one.a > 0.0 && high >= one.a * 255.0 && low < tops.x) {
+            its = one.rgb;
+            face = low <= one.a * 255.0 ? 0.5 : 0.72; // the underside is in shadow
+        } else if (two.a > 0.0 && high >= two.a * 255.0 && low < tops.y) {
+            its = two.rgb;
+            face = low <= two.a * 255.0 ? 0.5 : 0.72;
+        }
+        if (its.r >= 0.0) {
+            its *= face * (0.86 + 0.28 * hash13(floor(q))) * day;
+            color = mix(SkyColor, its, exp(-next * 0.0009));
+            return true;
+        }
+        low = high;
+        t = next;
+    }
+    return false;
 }
 
 // Walks up the throat from the distance t. Returns 0 - fell out below the vault, 1 - wall, 2 - sky.
@@ -355,7 +380,7 @@ int climb(vec3 dir, inout float t, float day, out vec3 color) {
         if (q.y < Shaft.y - 0.5) {
             return 0;
         }
-        if (q.y > RIM + 112.0) {
+        if (q.y > RIM) {
             break;
         }
         float wall = throat(q);
@@ -376,7 +401,6 @@ int climb(vec3 dir, inout float t, float day, out vec3 color) {
             vec3 rock = mix(vec3(0.60, 0.575, 0.51), vec3(0.38, 0.39, 0.41), smoothstep(515.0, 600.0, q.y)); // the first colour is the vault stone, as the game lights it
             float soil = smoothstep(RIM - 6.0, RIM + 10.0, q.y + 14.0 * (noise3(b * 0.07) - 0.5));
             vec3 land = mix(vec3(0.30, 0.22, 0.15), vec3(0.24, 0.33, 0.13), step(0.42, noise3(b * vec3(0.12, 0.2, 0.12) + 3.0)));
-            land = mix(land, vec3(0.72, 0.47, 0.58), step(0.72, noise3(b * 0.06 + 11.0)) * smoothstep(RIM + 8.0, RIM + 24.0, q.y));
             color = mix(rock, land, soil) * grain * fold * mix(mix(0.95, 0.5, smoothstep(508.0, 575.0, q.y)), 1.0, smoothstep(570.0, RIM, q.y)) * day;
             // Air of the shaft: the farther, the more of its own dim colour.
             vec3 air = mix(tone(AirColor * (0.1 + 0.9 * Shaft.w)) * 0.55, SkyColor, 0.25 + 0.5 * up);
@@ -390,9 +414,7 @@ int climb(vec3 dir, inout float t, float day, out vec3 color) {
         return 0;
     }
     color = heaven(dir);
-    islet(dir, vec3(-34.0, RIM + 70.0, -26.0), 25.0, day, color);
-    islet(dir, vec3(48.0, RIM + 118.0, 14.0), 17.0, day, color);
-    islet(dir, vec3(6.0, RIM + 170.0, 62.0), 30.0, day, color);
+    above(dir, max(0.0, (RIM - Cam.y) / dir.y), day, color);
     t = 1.0e5;
     return 2;
 }
@@ -434,7 +456,8 @@ void main() {
         if (first) {
             float t = Cam.y >= Shaft.y ? 0.0 : dir.y > 0.015 ? (Shaft.y - Cam.y) / dir.y : -1.0;
             vec3 its;
-            if (t >= 0.0 && gap(Cam.xz + dir.xz * t, Rift) < (t > 0.0 ? 0.0 : 90.0)) {
+            float brim = t > 0.0 ? 0.0 : 90.0; // not inside the comparison: Veil rewrites shaders and loses such brackets
+            if (t >= 0.0 && gap(Cam.xz + dir.xz * t, Rift) < brim) {
                 float low = t;
                 way = climb(dir, t, 0.25 + 0.75 * Shaft.w, its);
                 if (way > 0) {
@@ -485,7 +508,8 @@ void main() {
             float s = dot(to, dir.xz / flat_);
             float miss = abs(dot(to, vec2(-dir.z, dir.x) / flat_));
             float y = Cam.y + dir.y * s / flat_;
-            if (s > 0.0 && miss < (Layer > 1.5 ? 1.8 : 3.0) && s / flat_ < far && y > Shaft.z && y < Shaft.y + 5.0) {
+            float wide = Layer > 1.5 ? 1.8 : 3.0;
+            if (s > 0.0 && miss < wide && s / flat_ < far && y > Shaft.z && y < Shaft.y + 5.0) {
                 color = mix(color, (Layer > 1.5 ? vec3(0.66, 0.56, 0.57) : vec3(0.60, 0.74, 0.69)) * day, 0.5);
             }
             float ground = farLand(dir, flat_, its);
@@ -498,7 +522,7 @@ void main() {
                 color = mix(haze, color, clear(max(0.0, far - (Sky.w > 0.5 ? 420.0 : 0.0)), Cam.y + dir.y * far));
             }
         }
-    } else {
+    } else if (Pack < 0.5) {
         color *= Dim;
         sunlit(color, at);
         // Neighbour pixels give the direction of the surface.
@@ -508,6 +532,9 @@ void main() {
         float bright = max(color.r, max(color.g, color.b));
         vec3 own = color / (bright + 0.045); // its own colour, even in the dark
         color += own * lit * 1.6 * (1.0 - 0.6 * bright);
+    } else if (Sky.z > 0.0) { // a shader pack: only the last chunks sink into the haze, so that they meet the painted land without a seam
+        float far = length(at);
+        color = mix(tone(AirColor * (0.1 + 0.9 * Shaft.w)), color, mix(1.0, clear(far, at.y + Cam.y), smoothstep(0.4, 1.0, far / Shaft.x)));
     }
     if (first && open_ > 0.0 && (Cam.y > Shaft.y || dir.y > 0.015)) {
         seam(color, dir, open_);
@@ -531,8 +558,8 @@ void main() {
         sum /= all;
         color = color * sum.a + sum.rgb;
     }
-    if (Sky.z > 0.0) {
-        if (Sky.w < 0.5 && depth < 1.0) { // light graphics: the same haze by a formula, without the march
+    if (Sky.z > 0.0 && (Pack < 0.5 || depth >= 1.0)) {
+        if (Sky.w < 0.5 && depth < 1.0 && Pack < 0.5) { // light graphics: the same haze by a formula, without the march
             color = mix(tone(AirColor * (0.1 + 0.9 * Shaft.w)), color, clear(length(at), at.y + Cam.y));
         }
         color = clamp(color, 0.0, 1.0); // brighter than one would turn the curve over: red goes out and the lamp becomes cyan

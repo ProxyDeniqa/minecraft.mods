@@ -53,7 +53,8 @@ final class AirPipeline {
         final float[] push = new float[16];
         final float[][] lamps = new float[3][16];
         final float[][] glows = new float[3][16];
-        boolean full;
+        /** full - наш объёмный туман, pack - включён шейдерпак: его блоки не перекрашиваем. */
+        boolean full, pack;
     }
 
     /** Висячие колокола слоя 2 для шейдера: по четыре в матрице. */
@@ -131,6 +132,7 @@ final class AirPipeline {
             s.safeGetUniform("Drift").set(f.driftX, f.driftZ, f.time, f.veil);
             s.safeGetUniform("Sky").set(f.night, f.rain, f.land == 0 ? 0F : 1F, f.full ? 1F : 0F);
             s.safeGetUniform("Dim").set(f.dim);
+            s.safeGetUniform("Pack").set(f.pack ? 1F : 0F);
             s.safeGetUniform("Push").set(new Matrix4f().set(f.push));
             for (int i = 0; i < 4; i++) {
                 s.safeGetUniform("Bells" + i).set(new Matrix4f().set(BELLS[i]));
@@ -159,6 +161,7 @@ final class AirPipeline {
         mix.setSampler("FogMap", fog.getColorTextureId());
         mix.setSampler("Land", f.land == 0 ? fog.getColorTextureId() : f.land);
         mix.setSampler("Mouth", Gate.mouth());
+        mix.setSampler("Above", Gate.above());
         screen(mix);
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(true);

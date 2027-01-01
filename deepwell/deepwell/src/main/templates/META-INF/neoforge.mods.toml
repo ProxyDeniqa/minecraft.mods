@@ -97,6 +97,6 @@ The Abyss, an addon for Mech Forge. Early test: living creatures and the air of 
 [[dependencies.${mod_id}]]
     modId="mechforge"
     type="required"
-    versionRange="[2.2.0,)"
+    versionRange="[1.6.0,)"
     ordering="AFTER"
     side="BOTH"

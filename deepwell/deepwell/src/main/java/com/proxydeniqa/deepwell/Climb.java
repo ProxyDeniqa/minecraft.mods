@@ -24,11 +24,8 @@ final class Climb {
                 LAST.remove(mech);
                 return;
             }
-            // Платим только за новую высоту: качели на крюке не берут топливо снова на каждом взмахе. Встал на землю - счёт с неё.
-            Double was = LAST.get(mech);
-            double now = mech.getY();
-            LAST.put(mech, was == null || mech.onGround() && !MechApi.hangs(mech) || now > was || was - now > 40 ? now : was);
-            double up = was == null ? 0 : now - was;
+            Double was = LAST.put(mech, mech.getY());
+            double up = was == null ? 0 : mech.getY() - was;
             if (up > 0.05 && up < 40) { // больше - это телепорт
                 MechApi.burn(mech, (float) up * COST);
             }

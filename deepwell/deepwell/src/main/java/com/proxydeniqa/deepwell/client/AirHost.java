@@ -26,6 +26,8 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import org.joml.Matrix4f;
+import org.joml.Matrix4fc;
 
 /** Воздух бездны: решает, какой слой вокруг, и собирает кадр для AirPipeline. Вне бездны не делает ничего. */
 public final class AirHost {
@@ -174,8 +176,8 @@ public final class AirHost {
 
     private static boolean iris;
     private static int irisClock;
-    private static java.lang.reflect.Method irisAsk;
-    private static Object irisApi;
+    private static java.lang.reflect.Method irisAsk, irisView, irisProjection;
+    private static Object irisApi, irisState;
 
     static {
         try {
@@ -184,10 +186,17 @@ public final class AirHost {
             irisAsk = api.getMethod("isShaderPackInUse");
         } catch (ReflectiveOperationException | LinkageError ignored) { // Iris не стоит
         }
+        try { // точные матрицы кадра: Iris переносит в них покачивание камеры при ходьбе
+            Class<?> state = Class.forName("net.irisshaders.iris.uniforms.CapturedRenderingState");
+            irisState = state.getField("INSTANCE").get(null);
+            irisView = state.getMethod("getGbufferModelView");
+            irisProjection = state.getMethod("getGbufferProjection");
+        } catch (ReflectiveOperationException | LinkageError ignored) { // другая версия Iris: возьмём матрицы игры
+        }
     }
 
-    /** С шейдерпаком кадр собирает он сам: наш туман был бы лишним, остаётся обычный туман игры. */
-    private static boolean own() {
+    /** Включён ли шейдерпак. Блоки и туман тогда красит он сам, а мы после него рисуем только то, чего в мире нет: свод, горло, острова, даль. */
+    private static boolean pack() {
         if (irisAsk != null && irisClock-- <= 0) {
             irisClock = 200;
             try {
@@ -196,7 +205,24 @@ public final class AirHost {
                 iris = false;
             }
         }
-        return !iris && AirPipeline.ready();
+        return iris;
+    }
+
+    /** Весь воздух наш: шейдерпака нет. */
+    private static boolean own() {
+        return !pack() && AirPipeline.ready();
+    }
+
+    private static Matrix4f matrix(@Nullable java.lang.reflect.Method ask, Matrix4f plain) {
+        if (ask != null && pack()) {
+            try {
+                if (ask.invoke(irisState) instanceof Matrix4fc exact) {
+                    return new Matrix4f(exact);
+                }
+            } catch (ReflectiveOperationException ignored) { // останутся матрицы игры
+            }
+        }
+        return plain;
     }
 
     private static boolean dry(net.minecraft.client.Camera camera) {
@@ -218,11 +244,11 @@ public final class AirHost {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         Place place = place();
-        if (level != null && place == null && Gate.open && level.dimension() == net.minecraft.world.level.Level.OVERWORLD && event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL && own() && dry(event.getCamera())) {
+        if (level != null && place == null && Gate.open && level.dimension() == net.minecraft.world.level.Level.OVERWORLD && event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL && AirPipeline.ready() && dry(event.getCamera())) {
             Vec3 at = event.getCamera().getPosition();
             if (Math.hypot(at.x - com.proxydeniqa.deepwell.land.Pit.MID_X, at.z - com.proxydeniqa.deepwell.land.Pit.MID_Z) < 480) {
                 float part = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-                AirPipeline.pit(event.getModelViewMatrix(), event.getProjectionMatrix(), at, 0.1F + 0.9F * day(level, part), level.getGameTime() % 72000 + part);
+                AirPipeline.pit(matrix(irisView, event.getModelViewMatrix()), matrix(irisProjection, event.getProjectionMatrix()), at, 0.1F + 0.9F * day(level, part), level.getGameTime() % 72000 + part);
             }
             return;
         }
@@ -235,14 +261,15 @@ public final class AirHost {
             Motes.draw(eye, event.getCamera().rotation(), t);
             return;
         }
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || !own() || !dry(event.getCamera())) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || !AirPipeline.ready() || !dry(event.getCamera())) {
             return;
         }
         Mood mood = Mood.of(place.layer);
         float day = day(level, t), rain = level.getRainLevel(t);
         AirPipeline.Frame f = new AirPipeline.Frame();
-        f.view = event.getModelViewMatrix();
-        f.projection = event.getProjectionMatrix();
+        f.view = matrix(irisView, event.getModelViewMatrix());
+        f.projection = matrix(irisProjection, event.getProjectionMatrix());
+        f.pack = pack();
         f.mood = mood;
         f.cam = new float[] {(float) (eye.x - place.x), (float) eye.y, (float) (eye.z - place.z)};
         f.haze = place.ridge > 0 ? Math.max(48, minecraft.gameRenderer.getRenderDistance()) : 4000;
@@ -267,12 +294,12 @@ public final class AirHost {
         f.driftX = (float) Mth.lerp(t, driftXo, driftX);
         f.driftZ = (float) Mth.lerp(t, driftZo, driftZ);
         f.dim = mood.dim() * (0.7F + 0.3F * day);
-        f.full = !Chips.light;
+        f.full = !Chips.light && !f.pack; // туман при шейдерпаке его собственный
         int n = 0;
         for (Entity one : level.entitiesForRendering()) { // робот и крупные звери раздвигают туман
             if (n < 4 && (one instanceof Mech || one instanceof Beast) && one.distanceToSqr(eye) < 60 * 60) {
                 Vec3 at = one.getPosition(t).subtract(eye);
-                put(f.push, n++, at.add(0, one.getBbHeight() * 0.3, 0), one instanceof Mech ? 0.6F + 0.7F * one.getBbHeight() : 2.1F);
+                put(f.push, n++, at.add(0, one.getBbHeight() * 0.3, 0), one instanceof Mech ? 4.6F : 2.1F);
             }
         }
         n = 0;

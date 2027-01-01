@@ -19,6 +19,9 @@
   },
   {
    "name": "Mouth"
+  },
+  {
+   "name": "Above"
   }
  ],
  "uniforms": [
@@ -330,6 +333,14 @@
    "count": 1,
    "values": [
     1.0
+   ]
+  },
+  {
+   "name": "Pack",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
    ]
   },
   {

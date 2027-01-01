@@ -84,8 +84,7 @@ public final class Gate {
         } else if (level.dimension() == DeepwellMod.LAYER_1) {
             near = eye.y > 400 ? Edge.gap(eye.x, eye.z) < 60 ? (eye.y - 495) / 8 : 0 : Edge.gapDown(eye.x, eye.z) < 3 ? (58 - eye.y) / 20 : 0;
         } else if (level.dimension() == DeepwellMod.LAYER_2 && eye.y > 400) {
-            boolean rides = Minecraft.getInstance().player != null && Minecraft.getInstance().player.getVehicle() instanceof com.proxydeniqa.mechforge.Mech;
-            near = Toll.gap(eye.x, eye.z) < 60 ? rides ? (eye.y - 468) / 7 : (eye.y - 470) / 12 : 0; // робот уходит раньше, см. Passage
+            near = Toll.gap(eye.x, eye.z) < 60 ? (eye.y - 470) / 12 : 0;
         }
         float t = (float) Mth.clamp(near, 0, 1), s = after;
         return Math.max(t * t * (3 - 2 * t), s * s * (3 - 2 * s));
@@ -124,6 +123,24 @@ public final class Gate {
             deep.setFilter(true, false);
         }
         return deep.getId();
+    }
+
+    @Nullable
+    private static DynamicTexture sky;
+
+    /** Холмы и острова над дырой, сняты с настоящего мира: tools/deep/pit/sky. Без файла в небе просто пусто. */
+    static int above() {
+        if (sky == null) {
+            NativeImage image;
+            try (var in = Minecraft.getInstance().getResourceManager().open(DeepwellMod.id("textures/pit_sky.png"))) {
+                image = NativeImage.read(in);
+            } catch (java.io.IOException e) {
+                image = new NativeImage(1, 1, true);
+            }
+            sky = new DynamicTexture(image);
+            sky.setFilter(false, false);
+        }
+        return sky.getId();
     }
 
     /** Вместо «Загрузка местности» - тот же туман. */
