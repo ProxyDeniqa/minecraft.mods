@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="x"
+[[mods]]
+modId="probe"
+version="1"
+displayName="Probe"

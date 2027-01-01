@@ -1,0 +1,390 @@
+{
+  "nox_roar": {
+    "subtitle": "subtitles.dragonphone.nox_roar",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/roar",
+        "attenuation_distance": 280
+      }
+    ]
+  },
+  "nox_screech": {
+    "subtitle": "subtitles.dragonphone.nox_screech",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/screech",
+        "attenuation_distance": 220
+      }
+    ]
+  },
+  "nox_chatter": {
+    "subtitle": "subtitles.dragonphone.nox_chatter",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/chatter1",
+        "attenuation_distance": 72
+      },
+      {
+        "name": "dragonphone:nox/chatter2",
+        "attenuation_distance": 72
+      },
+      {
+        "name": "dragonphone:nox/chatter3",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "nox_flap": {
+    "subtitle": "subtitles.dragonphone.nox_flap",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/flap",
+        "attenuation_distance": 110
+      }
+    ]
+  },
+  "nox_beam": {
+    "subtitle": "subtitles.dragonphone.nox_beam",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/beam",
+        "attenuation_distance": 240
+      }
+    ]
+  },
+  "nox_step": {
+    "subtitle": "subtitles.dragonphone.nox_step",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/step1",
+        "attenuation_distance": 80
+      },
+      {
+        "name": "dragonphone:nox/step2",
+        "attenuation_distance": 80
+      },
+      {
+        "name": "dragonphone:nox/step3",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "nox_dial": {
+    "subtitle": "subtitles.dragonphone.nox_dial",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/dial",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "nox_boot": {
+    "subtitle": "subtitles.dragonphone.nox_boot",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/boot",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "nox_blast": {
+    "subtitle": "subtitles.dragonphone.nox_blast",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/blast",
+        "attenuation_distance": 320
+      }
+    ]
+  },
+  "nox_charge": {
+    "subtitle": "subtitles.dragonphone.nox_charge",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/charge",
+        "attenuation_distance": 200
+      }
+    ]
+  },
+  "nox_fire": {
+    "subtitle": "subtitles.dragonphone.nox_fire",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/fire",
+        "attenuation_distance": 320
+      }
+    ]
+  },
+  "nox_overload": {
+    "subtitle": "subtitles.dragonphone.nox_overload",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/overload",
+        "attenuation_distance": 400
+      }
+    ]
+  },
+  "nox_fade": {
+    "subtitle": "subtitles.dragonphone.nox_fade",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/fade",
+        "attenuation_distance": 200
+      }
+    ]
+  },
+  "nox_shatter": {
+    "subtitle": "subtitles.dragonphone.nox_shatter",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/shatter1",
+        "attenuation_distance": 160
+      },
+      {
+        "name": "dragonphone:nox/shatter2",
+        "attenuation_distance": 160
+      },
+      {
+        "name": "dragonphone:nox/shatter3",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "nox_burn": {
+    "subtitle": "subtitles.dragonphone.nox_burn",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/burn",
+        "attenuation_distance": 200
+      }
+    ]
+  },
+  "nox_surge": {
+    "subtitle": "subtitles.dragonphone.nox_surge",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/surge",
+        "attenuation_distance": 240
+      }
+    ]
+  },
+  "nox_lie": {
+    "subtitle": "subtitles.dragonphone.nox_lie",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/lie",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "nox_wake": {
+    "subtitle": "subtitles.dragonphone.nox_wake",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/wake",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "nox_breath": {
+    "subtitle": "subtitles.dragonphone.nox_breath",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/breath",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "nox_growl": {
+    "subtitle": "subtitles.dragonphone.nox_growl",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/growl",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "nox_snort": {
+    "subtitle": "subtitles.dragonphone.nox_snort",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/snort",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "nox_shake": {
+    "subtitle": "subtitles.dragonphone.nox_shake",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/shake",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "nox_stretch": {
+    "subtitle": "subtitles.dragonphone.nox_stretch",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/stretch",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "nox_clang": {
+    "subtitle": "subtitles.dragonphone.nox_clang",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/clang",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "nox_scrape": {
+    "subtitle": "subtitles.dragonphone.nox_scrape",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/scrape",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "nox_emp_charge": {
+    "subtitle": "subtitles.dragonphone.nox_emp_charge",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/emp_charge",
+        "attenuation_distance": 200
+      }
+    ]
+  },
+  "nox_emp": {
+    "subtitle": "subtitles.dragonphone.nox_emp",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/emp",
+        "attenuation_distance": 320
+      }
+    ]
+  },
+  "nox_field": {
+    "subtitle": "subtitles.dragonphone.nox_field",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/field",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "nox_zap": {
+    "subtitle": "subtitles.dragonphone.nox_zap",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/zap1",
+        "attenuation_distance": 112
+      },
+      {
+        "name": "dragonphone:nox/zap2",
+        "attenuation_distance": 112
+      },
+      {
+        "name": "dragonphone:nox/zap3",
+        "attenuation_distance": 112
+      }
+    ]
+  },
+  "nox_dive": {
+    "subtitle": "subtitles.dragonphone.nox_dive",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/dive",
+        "attenuation_distance": 280
+      }
+    ]
+  },
+  "nox_crumble": {
+    "subtitle": "subtitles.dragonphone.nox_crumble",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/crumble",
+        "attenuation_distance": 240
+      }
+    ]
+  },
+  "nox_wind": {
+    "subtitle": "subtitles.dragonphone.nox_wind",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/wind",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "nox_hatch": {
+    "subtitle": "subtitles.dragonphone.nox_hatch",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/hatch",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "nox_lift": {
+    "subtitle": "subtitles.dragonphone.nox_lift",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/lift",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "nox_seal": {
+    "subtitle": "subtitles.dragonphone.nox_seal",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/seal",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "nox_talk": {
+    "subtitle": "subtitles.dragonphone.nox_talk",
+    "sounds": [
+      {
+        "name": "dragonphone:nox/talk1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dragonphone:nox/talk2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dragonphone:nox/talk3",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dragonphone:nox/talk4",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dragonphone:nox/talk5",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dragonphone:nox/talk6",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dragonphone:nox/talk7",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dragonphone:nox/talk8",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dragonphone:nox/talk9",
+        "attenuation_distance": 96
+      }
+    ]
+  }
+}

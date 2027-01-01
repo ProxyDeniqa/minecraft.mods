@@ -1,0 +1,202 @@
+40 /gamerule doDaylightCycle false
+41 /time set 1000
+42 /gamemode creative
+43 /gamerule doMobSpawning false
+44 /kill @e[type=slime]
+45 look 0 0
+60 /ride @s dismount
+62 /tp @s 0 -60 0 0 5
+72 dev build 01000000
+75 f5 1
+190 dev stat
+192 dev ride
+225 /execute at @s run summon husk ~3 ~ ~14 {NoAI:0b}
+225 /execute at @s run summon iron_golem ~-3 ~ ~16
+245 dev order 11
+257 shot k00
+290 dev order 12
+302 shot k01
+335 dev order 13
+347 shot k02
+380 dev fill
+381 dev order 14
+406 shot k03
+450 dev order 0
+465 dev order 1
+466 dev order 4
+496 shot k04
+500 dev order 5
+502 dev order 6
+510 dev order 2
+512 dev order 7
+540 shot k05
+541 dev stat
+550 dev order 3
+551 dev order 8
+560 fps b0
+580 /ride @s dismount
+582 /tp @s 70 -60 0 0 5
+592 dev build 12111111
+595 f5 1
+710 dev stat
+712 dev ride
+745 /execute at @s run summon husk ~3 ~ ~14 {NoAI:0b}
+745 /execute at @s run summon iron_golem ~-3 ~ ~16
+765 dev order 11
+777 shot k10
+810 dev order 12
+822 shot k11
+855 dev order 13
+867 shot k12
+900 dev fill
+901 dev order 14
+926 shot k13
+970 dev order 0
+985 dev order 1
+986 dev order 4
+1016 shot k14
+1020 dev order 5
+1022 dev order 6
+1030 dev order 2
+1032 dev order 7
+1060 shot k15
+1061 dev stat
+1070 dev order 3
+1071 dev order 8
+1080 fps b1
+1100 /ride @s dismount
+1102 /tp @s 140 -60 0 0 5
+1112 dev build 23222222
+1115 f5 1
+1230 dev stat
+1232 dev ride
+1265 /execute at @s run summon husk ~3 ~ ~14 {NoAI:0b}
+1265 /execute at @s run summon iron_golem ~-3 ~ ~16
+1285 dev order 11
+1297 shot k20
+1330 dev order 12
+1342 shot k21
+1375 dev order 13
+1387 shot k22
+1420 dev fill
+1421 dev order 14
+1446 shot k23
+1490 dev order 0
+1505 dev order 1
+1506 dev order 4
+1536 shot k24
+1540 dev order 5
+1542 dev order 6
+1550 dev order 2
+1552 dev order 7
+1580 shot k25
+1581 dev stat
+1590 dev order 3
+1591 dev order 8
+1600 fps b2
+1620 /ride @s dismount
+1622 /tp @s 210 -60 0 0 5
+1632 dev build 30313313
+1635 f5 1
+1750 dev stat
+1752 dev ride
+1785 /execute at @s run summon husk ~3 ~ ~14 {NoAI:0b}
+1785 /execute at @s run summon iron_golem ~-3 ~ ~16
+1805 dev order 11
+1817 shot k30
+1850 dev order 12
+1862 shot k31
+1895 dev order 13
+1907 shot k32
+1940 dev fill
+1941 dev order 14
+1966 shot k33
+2010 dev order 0
+2025 dev order 1
+2026 dev order 4
+2056 shot k34
+2060 dev order 5
+2062 dev order 6
+2070 dev order 2
+2072 dev order 7
+2100 shot k35
+2101 dev stat
+2110 dev order 3
+2111 dev order 8
+2120 fps b3
+2140 /ride @s dismount
+2142 /tp @s 280 -60 0 0 5
+2152 dev build 00401424
+2155 f5 1
+2270 dev stat
+2272 dev ride
+2305 /execute at @s run summon husk ~3 ~ ~14 {NoAI:0b}
+2305 /execute at @s run summon iron_golem ~-3 ~ ~16
+2325 dev order 11
+2337 shot k40
+2370 dev order 12
+2382 shot k41
+2415 dev order 13
+2427 shot k42
+2460 dev fill
+2461 dev order 14
+2486 shot k43
+2530 dev order 0
+2545 dev order 1
+2546 dev order 4
+2576 shot k44
+2580 dev order 5
+2582 dev order 6
+2590 dev order 2
+2592 dev order 7
+2620 shot k45
+2621 dev stat
+2630 dev order 3
+2631 dev order 8
+2640 fps b4
+2660 /ride @s dismount
+2662 /tp @s 350 -60 0 0 5
+2672 dev build 13523031
+2675 f5 1
+2790 dev stat
+2792 dev ride
+2825 /execute at @s run summon husk ~3 ~ ~14 {NoAI:0b}
+2825 /execute at @s run summon iron_golem ~-3 ~ ~16
+2845 dev order 11
+2857 shot k50
+2890 dev order 12
+2902 shot k51
+2935 dev order 13
+2947 shot k52
+2980 dev fill
+2981 dev order 14
+3006 shot k53
+3050 dev order 0
+3065 dev order 1
+3066 dev order 4
+3096 shot k54
+3100 dev order 5
+3102 dev order 6
+3110 dev order 2
+3112 dev order 7
+3140 shot k55
+3141 dev stat
+3150 dev order 3
+3151 dev order 8
+3160 fps b5
+3180 dev hurt 60
+3190 dev hurt 60
+3200 dev hurt 60
+3220 shot tear
+3225 dev stat
+3226 dev order 15
+3230 dev hurt 5000
+3270 dev stat
+3271 shot dead
+3272 /ride @s dismount
+3275 /tp @s 600 -60 0 0 5
+3280 /titan lair
+3360 shot lair
+3361 /titan wreck
+3362 /reload
+3420 quit
